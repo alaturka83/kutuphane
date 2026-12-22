@@ -92,6 +92,8 @@ const no4=n=>String(n).padStart(4,'0'),iso=d=>`${d.getFullYear()}-${String(d.get
 const bugun=()=>iso(new Date()),tarih=s=>s?s.slice(0,10).split('-').reverse().join('.'):'',gec=s=>Math.round((Date.parse(bugun())-Date.parse(s))/864e5);
 const msj=(i,t,k='')=>{$(i).innerHTML=t?`<div class="msj ${k}">${t}</div>`:''};
 // ---- bulut ----
+// Bu iki bilgi gizli değildir; veriler Supabase'deki erişim kurallarıyla korunur.
+const SB_URL='https://tnzjdrhfoxiuugappvny.supabase.co',SB_KEY='sb_publishable_BAtNHDHnbDDhppC6Uf3sKA_RigXcjnF';
 let sb,BEN=null,eS=null;const T={kitaplar:new Map,kopyalar:new Map},DM={kitaplar:'',kopyalar:''},RS=new Map;
 let D={kitaplar:[],kopyalar:[],ogrenciler:[],odunc:[],personel:[],ayar:{}},KM=new Map,CM=new Map,OM=new Map;
 const YR={al(k){try{return localStorage.getItem('ktp-'+k)}catch{return null}},koy(k,v){try{localStorage.setItem('ktp-'+k,v)}catch{}}};
@@ -146,7 +148,7 @@ $('simdi').onclick=()=>{if(mesgul){mesgul.abort();return}islenen=onceki;oynadi=f
 $('cek').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const k=Math.min(1,1500/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);oku(c)}catch{msj('tMsj','Fotoğraf açılamadı. Yeniden çekin.','k')}finally{URL.revokeObjectURL(u)}};
 
 // ---- yapay zekâ ----
-async function yz(g,signal){const{data:{session:o}}=await sb.auth.getSession();if(!o)throw new Error('session');const r=await fetch('/api/kapak',{method:'POST',signal,headers:{'content-type':'application/json',authorization:'Bearer '+o.access_token},body:JSON.stringify(g)});let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.hata||'Kapak okunamadı. Yeniden deneyin ya da kitabı elle ekleyin.');return j}
+async function yz(g,signal){const{data:{session:o}}=await sb.auth.getSession();if(!o)throw new Error('session');const r=await fetch(SB_URL+'/functions/v1/kapak',{method:'POST',signal,headers:{'content-type':'application/json',apikey:SB_KEY,authorization:'Bearer '+o.access_token},body:JSON.stringify(g)});let j={};try{j=await r.json()}catch{}if(r.status===404)throw new Error('Kapak okuma henüz kurulmamış. Şimdilik “Elle ekle” kullanın.');if(!r.ok)throw new Error(j.hata||'Kapak okunamadı. Yeniden deneyin ya da kitabı elle ekleyin.');return j}
 const metin=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 async function oku(c,dikkat=false,oto=false){if(mesgul)return;const ctl=mesgul=new AbortController();msj('tMsj','');
  try{if(c){foto={url:c.toDataURL('image/jpeg',.6)};foto.tam=c.toDataURL('image/jpeg',.82).split(',')[1];const k=document.createElement('canvas'),o=Math.max(96/c.width,134/c.height);k.width=96;k.height=134;k.getContext('2d').drawImage(c,(96-c.width*o)/2,(134-c.height*o)/2,c.width*o,c.height*o);foto.kucuk=k.toDataURL('image/jpeg',.6)}
@@ -241,7 +243,7 @@ const bekle=(b,m,c)=>{goster('bekle');$('bB').textContent=b;$('bM').textContent=
 let yeni=false;$('gD').onclick=()=>{yeni=!yeni;$('gAL').hidden=!yeni;$('gA').required=yeni;$('gB').textContent=yeni?'Yeni görevli hesabı':'Görevli girişi';$('gG').textContent=yeni?'Hesap oluştur':'Giriş yap';$('gD').textContent=yeni?'Hesabım var':'Yeni hesap oluştur';msj('gM','')};
 $('gF').onsubmit=async e=>{e.preventDefault();$('gG').disabled=true;msj('gM','');try{const k={email:$('gE').value.trim(),password:$('gS').value};if(yeni){const{data,error}=await sb.auth.signUp({...k,options:{data:{ad:$('gA').value.trim()}}});if(error)throw error;if(!data.session)throw new Error('not confirmed')}else{const{error}=await sb.auth.signInWithPassword(k);if(error)throw error}e.target.reset();await basla()}catch(x){msj('gM',esc(trH(x)),'k')}finally{$('gG').disabled=false}};
 const cikis=async()=>{await sb?.auth.signOut();location.reload()};$('cik').onclick=$('bC').onclick=cikis;$('bT').onclick=()=>basla();
-async function basla(){try{if(!sb){let a={};try{a=await(await fetch('/api/ayar',{cache:'no-store'})).json()}catch{return bekle('Kurulum tamamlanmadı','Ayarlara ulaşılamadı. Uygulamanın Vercel adresinden açıldığını ve api klasörünün yüklendiğini kontrol edin.')}if(a.hata)return bekle('Kurulum tamamlanmadı',a.hata);sb=supabase.createClient(a.url,a.anahtar)}
+async function basla(){try{if(!sb)sb=supabase.createClient(SB_URL,SB_KEY);
  const{data:{session:o}}=await sb.auth.getSession();if(!o)return goster('giris');const{data:p,error}=await sb.from('personel').select('*').eq('id',o.user.id).maybeSingle();if(error)throw error;BEN=p;if(!p?.aktif)return bekle('Hesabınız onay bekliyor','Kütüphane yöneticisi Ayarlar bölümünden hesabınızı onayladığında kayda başlayabilirsiniz.',true);
  await esitle();document.querySelector('nav').hidden=false;git('tara')}catch(e){bekle('Açılamadı',trH(e),true)}}
 basla();

@@ -1,1 +1,1 @@
-{"name":"Okul Kütüphanesi","short_name":"Kütüphane","lang":"tr","start_url":"/","display":"standalone","background_color":"#2743E3","theme_color":"#2743E3","icons":[{"src":"simge.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{"name":"Okul Kütüphanesi","short_name":"Kütüphane","lang":"tr","start_url":"./","display":"standalone","background_color":"#2743E3","theme_color":"#2743E3","icons":[{"src":"simge.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
