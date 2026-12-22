@@ -920,7 +920,7 @@ const KAT='https://alaturka83.github.io/kutuphane/katalog.html';
 function katalogCiz(){const a=D.ayar.katalog_acik;$('kgB').textContent=a===undefined?'Kurulum gerekli':a?'Katalog açık':'Katalog kapalı';$('kgA').textContent=a?'Kapat':'Aç';$('kgA').hidden=a===undefined;$('kgK').hidden=!a;$('kgQ').innerHTML=kareKod(KAT);$('kgL').textContent=KAT.replace('https://','');if(a===undefined)msj('aM','Katalog için Supabase’de guncelleme-11.sql dosyası çalıştırılmalı.','k')}
 $('kgA').onclick=()=>aIs(()=>guncelle('ayar','id',1,{katalog_acik:!D.ayar.katalog_acik}),()=>D.ayar.katalog_acik?'Katalog açıldı.':'Katalog kapatıldı. Bağlantıyı açanlar kitapları göremez.').then(katalogCiz);
 $('kgG').onclick=()=>open('katalog.html','_blank','noopener');$('kgC').onclick=async()=>{try{await navigator.clipboard.writeText(KAT);msj('aM','Bağlantı kopyalandı.','i')}catch{msj('aM','Kopyalanamadı. Adresi elle seçin.','k')}};
-$('kgP').onclick=async()=>{const t=`${adB(AC.kurum)} kütüphanesindeki kitapları telefonunuzdan görebilirsiniz. Kitap adı ya da yazarla arayın, rafta olup olmadığına bakın:\n${KAT}`;if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e?.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+$('kgP').onclick=async()=>{const t=`📚 *Kütüphanemiz artık cebinizde!*\n\n${adB(AC.kurum)} kütüphanesindeki kitaplara telefonunuzdan göz atın. Bu akşam çocuğunuzla birlikte bir kitap seçin, rafta mı bakın, yarın okuldan alsın.\n\nUygulama yok, üyelik yok. Dokunun, açılsın 👇\n${KAT}`;if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e?.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
 // Afiş çizimi: çatısı açık kitap, duvarları kitap sırtları, kapısı karekod olan kütüphane evi. koyu=false az mürekkepli
 function afisCiz(koyu,qr,logo,ad){
  const sirt=(x,y,w,h,r,k,yz='')=>{const c=k===undefined?0:k;return`<g transform="rotate(${c} ${x+w/2} ${y+h})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${r}"/><rect x="${x}" y="${y}" width="${w*.16}" height="${h}" rx="14" fill="#000" opacity=".16"/><rect x="${x+w*.8}" y="${y}" width="${w*.2}" height="${h}" rx="14" fill="#fff" opacity=".13"/>${yz}</g>`},
@@ -1045,7 +1045,7 @@ acilis(hizliAc?{...AC,sure:0}:AC,null,new Promise(t=>addEventListener('DOMConten
 
 // ---- sürüm ve yenileme ----
 // Her güncellemede SURUM ve YENILIK değiştirilir; kullanıcı güncellemeden sonra bir kez görür.
-const SURUM='22.12.2026 – 23',YENILIK=['Etiketler artık sayfada soldan sağa sırayla basılıyor.','Katalog afişi yenilendi: renkli ve az mürekkepli iki seçenek var.'];
+const SURUM='22.12.2026 – 24',YENILIK=['Katalog telefonda çok daha az yer kaplıyor, paylaşma mesajı yenilendi.'];
 $('srY').textContent='Sürüm '+SURUM;
 const sesCiz=()=>{$('sesD').textContent=sesAcik()?'Açık':'Kapalı';$('sesD').setAttribute('aria-pressed',sesAcik())};sesCiz();$('sesD').onclick=()=>{YR.koy('ses',sesAcik()?'0':'1');sesCiz();cal('kaydet')};
 function yeniNe(){if(!BEN?.aktif)return;const e=YR.al('surumu');YR.koy('surumu',SURUM);if(e===SURUM||(!e&&!sira)||document.querySelector('dialog[open]'))return;$('yNs').textContent='Sürüm '+SURUM;$('yNe').innerHTML=YENILIK.map(x=>`<li>${esc(x)}</li>`).join('');const ac=()=>document.querySelector('#acl')?setTimeout(ac,300):!document.querySelector('dialog[open]')&&$('dY').showModal();ac()}
