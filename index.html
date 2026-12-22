@@ -340,19 +340,23 @@ let D={kitaplar:[],kopyalar:[],ogrenciler:[],odunc:[],personel:[],siniflar:[],ay
 const YR={al(k){try{return localStorage.getItem('ktp-'+k)}catch{return null}},koy(k,v){try{localStorage.setItem('ktp-'+k,v)}catch{}}};
 let sira=0;const sKey=()=>'sira-'+(BEN?.id||'');
 const trH=e=>{const m=e?.message||String(e);if(/Failed to fetch|NetworkError|Load failed/i.test(m))return'İnternet bağlantısı yok. İşlem yapılmadı, yeniden deneyin.';if(/Invalid login/i.test(m))return'Kullanıcı adı ya da şifre yanlış.';if(/already registered/i.test(m))return'Bu e-postayla hesap var. Giriş yapın.';if(/not confirmed/i.test(m))return'Hesap açıldı ama e-posta onayı bekliyor. Supabase’de “Confirm email” ayarını kapatın.';if(/invalid.*email|email.*invalid/i.test(m))return'Geçerli bir e-posta yazın.';if(/rate limit/i.test(m))return'Çok sık denendi. Biraz bekleyin.';if(/JWT|session/i.test(m))return'Oturum süresi doldu. Çıkış yapıp yeniden girin.';if(/schema cache|does not exist|PGRST20/i.test(m+e?.code))return'Veritabanı güncel değil. Supabase’de son gönderilen SQL dosyasını çalıştırın.';return m};
-async function hepsi(t,s,f){const c=[];for(let i=0;;i+=1000){let q=sb.from(t).select('*').order(s).range(i,i+999);if(f)q=f(q);const{data,error}=await q;if(error)throw error;c.push(...data);if(data.length<1000)return c}}
+async function hepsi(t,s,f,ad=1000){const c=[];for(let i=0;;i+=ad){let q=sb.from(t).select('*').order(s).range(i,i+ad-1);if(f)q=f(q);const{data,error}=await q;if(error)throw error;c.push(...data);if(data.length<ad)return c}}
 const rpc=async(f,a)=>{const{data,error}=await sb.rpc(f,a);if(error)throw error;return data};
 const guncelle=async(t,k,v,d)=>{const{data,error}=await sb.from(t).update(d).eq(k,v).select(k);if(error)throw error;if(!data.length)throw new Error('Değişiklik yapılamadı. Yetkiniz olmayabilir.')};
-function esitle(){return eS||(eS=(async()=>{const f=t=>hepsi(t,t==='kitaplar'?'id':'no',DM[t]?q=>q.gte('guncelleme',new Date(Date.parse(DM[t])-60000).toISOString()):null);
- let[a,p,ki,ko,og,od]=await Promise.all([sb.from('ayar').select('*').single(),hepsi('personel','eklendi'),f('kitaplar'),f('kopyalar'),hepsi('ogrenciler','no'),hepsi('odunc','id',q=>q.is('iade',null))]);if(a.error)throw a.error;
+// Önce sunucudan küçük bir özet istenir; yalnızca özeti değişen kayıtlar indirilir. Değişen bir şey yoksa false döner
+let IZ=null;const HM={};
+function esitle(){return eS||(eS=(async()=>{const iz=await rpc('durum_izi',{}).catch(e=>{if(/schema cache|does not exist|PGRST20/i.test((e?.message||'')+e?.code))return null;throw e}),dg=t=>!iz||!IZ||IZ[t]!==iz[t];if(iz&&IZ&&!Object.keys(iz).some(dg))return false;
+ const f=t=>hepsi(t,t==='kitaplar'?'id':'no',DM[t]?q=>q.gte('guncelleme',new Date(Date.parse(DM[t])-60000).toISOString()):null),al_=async(t,is)=>dg(t)||!(t in HM)?is():HM[t],tek=async q=>{const{data,error}=await q;if(error)throw error;return data};
+ let[a,p,ki,ko,og,od,sn]=await Promise.all([al_('ayar',()=>tek(sb.from('ayar').select('*').single())),al_('personel',()=>hepsi('personel','eklendi')),dg('kitaplar')?f('kitaplar'):[],dg('kopyalar')?f('kopyalar'):[],al_('ogrenciler',()=>hepsi('ogrenciler','no')),al_('odunc',()=>hepsi('odunc','id',q=>q.is('iade',null))),al_('siniflar',()=>tek(sb.from('siniflar').select('*')).catch(()=>[]))]);
  // Sistem sıfırlandıysa ya da yedekten yüklendiyse eldeki kopya atılır, her şey baştan alınır
- const sv=String(a.data.surum||1),es=YR.al('surum')||SV,degis=es&&es!==sv;SV=sv;if(degis){for(const t of['kitaplar','kopyalar']){T[t].clear();DM[t]=''}RS.clear();[ki,ko]=await Promise.all([f('kitaplar'),f('kopyalar')]);if(!ko.length){sira=0;YR.koy(sKey(),0)}}YR.koy('surum',sv);
+ const sv=String(a.surum||1),es=YR.al('surum')||SV,degis=es&&es!==sv;SV=sv;if(degis){for(const t of['kitaplar','kopyalar']){T[t].clear();DM[t]=''}RS.clear();[ki,ko]=await Promise.all([f('kitaplar'),f('kopyalar')]);if(!ko.length){sira=0;YR.koy(sKey(),0)}}YR.koy('surum',sv);
+ Object.assign(HM,{ayar:a,personel:p,ogrenciler:og,odunc:od,siniflar:sn});
  for(const[t,l,k]of[['kitaplar',ki,'id'],['kopyalar',ko,'no']])for(const x of l){if(t==='kitaplar'){x.tur=grupBul(x.tur);x.duzey=x.duzey||'';x.dizi=x.dizi||'';x.isbn=x.isbn||'';x.baski_yili=x.baski_yili||'';x.baski_no=x.baski_no||''}T[t].set(x[k],x);if(x.guncelleme>DM[t])DM[t]=x.guncelleme}
- D={ayar:a.data,personel:p,ogrenciler:og,kitaplar:[...T.kitaplar.values()],kopyalar:[...T.kopyalar.values()].filter(c=>c.durum!=='silindi').map(c=>({no:c.no,kitap:c.kitap_id,raf:c.raf,durum:c.durum,tarih:iso(new Date(c.eklendi)),z:Date.parse(c.eklendi),kim:c.ekleyen})),odunc:od.map(o=>({no:o.kopya_no,ogr:o.ogrenci_no,son:o.son_gun,ver:iso(new Date(o.verildi))}))};
- KM=new Map(D.kitaplar.map(k=>[k.id,k]));CM=new Map(D.kopyalar.map(k=>[k.no,k]));OM=new Map(D.odunc.map(o=>[o.no,o]));const{data:sn}=await sb.from('siniflar').select('*');D.siniflar=sn||[]})().finally(()=>eS=null))}
+ D={ayar:a,siniflar:sn,personel:p,ogrenciler:og,kitaplar:[...T.kitaplar.values()],kopyalar:[...T.kopyalar.values()].filter(c=>c.durum!=='silindi').map(c=>({no:c.no,kitap:c.kitap_id,raf:c.raf,durum:c.durum,tarih:iso(new Date(c.eklendi)),z:Date.parse(c.eklendi),kim:c.ekleyen})),odunc:od.map(o=>({no:o.kopya_no,ogr:o.ogrenci_no,son:o.son_gun,ver:iso(new Date(o.verildi))}))};
+ KM=new Map(D.kitaplar.map(k=>[k.id,k]));CM=new Map(D.kopyalar.map(k=>[k.no,k]));OM=new Map(D.odunc.map(o=>[o.no,o]));IZ=iz;return true})().finally(()=>eS=null))}
 // Kendi işleminden sonra süren eşitlemeyi bekle, sonra taze veriyi al.
 async function taze(){if(eS)await eS.catch(()=>{});await esitle()}
-setInterval(()=>{if(BEN?.aktif&&!document.hidden)esitle().then(()=>{if(bolum==='tara')taraCiz();else if(bolum==='kitap'&&!$('dK').open)kitapCiz()}).catch(()=>{})},20000);
+setInterval(()=>{if(BEN?.aktif&&!document.hidden)esitle().then(d=>{if(!d)return;if(bolum==='tara')taraCiz();else if(bolum==='kitap'&&!$('dK').open)kitapCiz()}).catch(()=>{})},20000);
 // Kapak resimleri yalnızca ekranda görünen kitaplar için indirilir.
 async function resimler(){const e=[...document.querySelectorAll('[data-r]')],l=[...new Set(e.map(x=>+x.dataset.r))].filter(i=>!RS.has(i));if(l.length){l.forEach(i=>RS.set(i,''));const{data}=await sb.from('kapaklar').select('*').in('kitap_id',l);data?.forEach(x=>RS.set(x.kitap_id,x.resim))}document.querySelectorAll('[data-r]').forEach(x=>{const r=RS.get(+x.dataset.r);if(r){const i=new Image;i.className='kp';i.alt='';i.src=r;x.replaceWith(i)}})}
 const ktp=id=>KM.get(id),kpy=n=>CM.get(n),dis=n=>OM.get(n),ogr=n=>D.ogrenciler.find(o=>o.no===n),kisi=i=>D.personel.find(p=>p.id===i)?.ad||'—';
@@ -812,7 +816,7 @@ function yedekCiz(){YD=null;const s=YR.al('yedek');$('yT').textContent=s?`Bu cih
 const ySek=n=>{$('yBir').hidden=!!n;$('siF').hidden=!n;document.querySelectorAll('#yS button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ys===n))};$('yS').onclick=e=>{const n=e.target.dataset.ys;if(n!=null)ySek(+n)};
 async function yedekAl(){const y={tur:'kutuphane-yedek',surum:1,tarih:new Date().toISOString()},M=t=>msj('aM',`Yedek hazırlanıyor: ${t}…`);
  // Önce bağlı kayıtlar, sonra bağlandıkları alınır; bu sırada eklenen bir kayıt eksik bağlantı bırakmaz
- for(const[t,s,a]of[['odunc','id','ödünç kayıtları'],['kopyalar','no','etiketler'],['ogrenciler','no','öğrenciler'],['siniflar','ad','sınıflar'],['kapaklar','kitap_id','kapaklar'],['kitaplar','id','kitaplar'],['personel','eklendi','görevliler']]){M(a);y[t]=await hepsi(t,s)}
+ for(const[t,s,a]of[['odunc','id','ödünç kayıtları'],['kopyalar','no','etiketler'],['ogrenciler','no','öğrenciler'],['siniflar','ad','sınıflar'],['kapaklar','kitap_id','kapaklar'],['kitaplar','id','kitaplar'],['personel','eklendi','görevliler']]){M(a);y[t]=await hepsi(t,s,null,t==='kapaklar'?200:1000)}
  for(const t of['ayar','acilis']){const{data,error}=await sb.from(t).select('*').eq('id',1).single();if(error)throw error;y[t]=data}
  const z=new Date,p=n=>String(n).padStart(2,'0'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(y)],{type:'application/json'}));a.download=`kutuphane-yedek-${bugun()}-${p(z.getHours())}${p(z.getMinutes())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);YR.koy('yedek',`${tarih(bugun())} ${p(z.getHours())}:${p(z.getMinutes())}`);return y}
 const yKilit=v=>{$('p-yedek').querySelectorAll('button,input').forEach(e=>e.disabled=v);$('pGeri').disabled=v;document.querySelectorAll('nav button').forEach(e=>e.disabled=v)};
@@ -971,7 +975,7 @@ acilis(hizliAc?{...AC,sure:0}:AC,null,new Promise(t=>addEventListener('DOMConten
 
 // ---- sürüm ve yenileme ----
 // Her güncellemede SURUM ve YENILIK değiştirilir; kullanıcı güncellemeden sonra bir kez görür.
-const SURUM='22.12.2026 – 19',YENILIK=['ISBN artık barkoddan anında okunuyor: Künye bölümünde “Barkod”a basıp arka kapağa tutun.','Kayıt sonrası etiket ekranı yenilendi, kitap penceresi tek ekrana sığıyor.'];
+const SURUM='22.12.2026 – 20',YENILIK=['İnternet kullanımı çok azaldı: yalnızca değişen kayıtlar indiriliyor.'];
 $('srY').textContent='Sürüm '+SURUM;
 const sesCiz=()=>{$('sesD').textContent=sesAcik()?'Açık':'Kapalı';$('sesD').setAttribute('aria-pressed',sesAcik())};sesCiz();$('sesD').onclick=()=>{YR.koy('ses',sesAcik()?'0':'1');sesCiz();cal('kaydet')};
 function yeniNe(){if(!BEN?.aktif)return;const e=YR.al('surumu');YR.koy('surumu',SURUM);if(e===SURUM||(!e&&!sira)||document.querySelector('dialog[open]'))return;$('yNs').textContent='Sürüm '+SURUM;$('yNe').innerHTML=YENILIK.map(x=>`<li>${esc(x)}</li>`).join('');const ac=()=>document.querySelector('#acl')?setTimeout(ac,300):!document.querySelector('dialog[open]')&&$('dY').showModal();ac()}
