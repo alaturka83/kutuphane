@@ -66,6 +66,7 @@ ul{list-style:none;margin:0;padding:0}.kp{flex:none;width:42px;height:58px;borde
 #vz{position:relative;flex:1;min-height:120px;border-radius:24px;overflow:hidden;background:var(--koyu);display:grid;place-items:center}
 #vz video,#vz>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#vz>svg{width:min(56%,210px);max-height:62%}
 #vz .kz{position:absolute;inset:6% 13%;pointer-events:none;border-radius:18px;background:linear-gradient(var(--sari),var(--sari)) 0 0/44px 5px,linear-gradient(var(--sari),var(--sari)) 0 0/5px 44px,linear-gradient(var(--sari),var(--sari)) 100% 0/44px 5px,linear-gradient(var(--sari),var(--sari)) 100% 0/5px 44px,linear-gradient(var(--sari),var(--sari)) 0 100%/44px 5px,linear-gradient(var(--sari),var(--sari)) 0 100%/5px 44px,linear-gradient(var(--sari),var(--sari)) 100% 100%/44px 5px,linear-gradient(var(--sari),var(--sari)) 100% 100%/5px 44px;background-repeat:no-repeat}
+#vz.oku>img{object-fit:contain}#vz .cer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .15s;pointer-events:none}#vz.bul .cer{opacity:1}#vz.bul .kz{opacity:0}.cer polygon{fill:#f6c44426;stroke:var(--sari);stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke}.cer.hz polygon{fill:#35d07f33;stroke:#35d07f}
 #vz.oku::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--sari);box-shadow:0 0 26px 9px #ffe01b88;animation:in 1.5s ease-in-out infinite alternate}@keyframes in{from{top:6%}to{top:92%}}
 #vd{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#00213de0;border-radius:20px;padding:6px 15px;font-weight:800;font-size:15px;width:max-content;max-width:92%;text-align:center}
 #vk{position:relative;flex:1;min-height:0;display:flex}#tMsj{position:absolute;left:10px;right:10px;top:10px;z-index:3}#tMsj .msj{margin:0;box-shadow:0 6px 24px #0006}#ilkF{position:absolute;inset:auto 12px 12px;z-index:4;margin:0;background:var(--bg);color:var(--ink);box-shadow:0 8px 30px #0008}
@@ -86,6 +87,11 @@ ul{list-style:none;margin:0;padding:0}.kp{flex:none;width:42px;height:58px;borde
 .kgr{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex:none;margin:9px -16px 0;padding:0 16px 2px}.kgr button{flex:none;min-height:40px;padding:5px 13px;border-radius:20px;font-size:14.5px;gap:7px;white-space:nowrap}.kgr i{width:12px;height:12px;border-radius:50%;flex:none}.kgr b{font-weight:600;opacity:.75}.kgr [aria-pressed=true]{background:var(--gr,var(--mavi));color:var(--gy,#fff)}.kgr [aria-pressed=true] i{display:none}
 .kdz{display:flex;gap:8px;flex:none;margin:8px 0 4px}.kdz .sk{flex:1;margin:0;padding:3px;display:flex}.kdz .sk button{flex:1;min-height:38px;padding:2px;font-size:14.5px}.kdz #kZ{min-height:44px}.kdz #kZ[aria-pressed=true]{background:var(--mavi);color:#fff}
 .gre{display:flex;align-items:center;gap:0;font-size:13px;font-weight:700;color:var(--soluk);margin-top:1px;white-space:pre-wrap}.gre i{width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}#kT{flex:none;background:var(--kart);margin:0 -16px;padding:10px 16px}#kT select,#kT input{margin:0}#kT .iki{margin-bottom:8px}#kT button{background:var(--bg)}#kT .ana{background:var(--mavi)}#s-kitap .st input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--mavi)}.gec{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--ciz)}.gec b{flex:1}</style>
+<style>/* Kamera açıkken görüntü büyür; kitabın tamamı sığar */
+@media(max-width:899px){#s-tara.kam .ust,#s-tara.kam .alr{display:none}#s-tara.kam .mv{flex:1;border-radius:0}}
+#yKr{position:relative;display:block;padding:0;min-height:0;background:none;box-shadow:none;border-radius:4px 7px 7px 4px;line-height:0}#yKr span{position:absolute;left:0;right:0;bottom:0;padding:3px 0 4px;background:#000a;color:#fff;font:700 12px/1.1 var(--bas);text-align:center;border-radius:0 0 7px 4px}
+.krp{display:grid;place-items:center;margin:14px 0 18px}.krp>div{position:relative;touch-action:none}.krp canvas,.krp svg{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}.krp svg{overflow:visible}.krp polygon{fill:#35d07f2e;stroke:#35d07f;stroke-width:3;vector-effect:non-scaling-stroke}
+.krp .kos{position:absolute;width:44px;height:44px;min-height:0;margin:-22px 0 0 -22px;padding:0;border-radius:50%;background:radial-gradient(#fff 0 7px,#178a50 8px 11px,#35d07f55 12px 22px);box-shadow:none;touch-action:none}.krp .kos:active{background:radial-gradient(#fff 0 4px,#178a50 5px 7px,#35d07f33 8px 22px)}</style>
 <section id="s-kitap" hidden><div class="bant"><div class="bsl"><h2>Kitaplar</h2><span class="so" id="kSay" style="flex:1;text-align:right"></span><button class="kck" id="kI" aria-label="Kitap listesini indir" title="Kitap listesini indir" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 20h14"/></svg>Liste</button><button class="kck" id="kS" style="margin-left:7px;min-height:38px;padding:4px 12px">Seç</button></div><div class="arb"><input id="ara" type="search" placeholder="Kitap, yazar, numara ya da ISBN" aria-label="Kitap ara" style="margin:0"><button id="kQ" class="kck" aria-label="QR ile bul"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2h-2z"/></svg></button></div></div><div id="kM" aria-live="polite"></div><div id="kG" class="kgr" role="group" aria-label="Gruplar"></div><div class="kdz"><div class="sk" id="kD" role="group" aria-label="Uygun sınıf"></div><button class="kck" id="kZ" aria-pressed="false">Diziler</button></div><ul id="kL"></ul><form id="kT" hidden><div class="iki"><select id="kTg" aria-label="Grup"></select><select id="kTd" aria-label="Uygun sınıf"></select></div><input id="kTz" maxlength="80" list="diziler" placeholder="Dizi adı (isterseniz)" aria-label="Dizi"><div class="iki" style="margin-top:8px"><button type="button" id="kTh">Hepsini seç</button><button class="ana" id="kTu" disabled>Kitap seçin</button></div></form></section>
 
 <style>.sk{display:grid;grid-template-columns:repeat(3,1fr);background:var(--kart);border-radius:15px;padding:4px;margin-bottom:12px}.sk button{background:none;min-height:44px;padding:6px}.sk [aria-pressed=true]{background:var(--mavi);color:#fff}</style>
@@ -168,7 +174,7 @@ dialog{border:0;margin:auto auto 0;width:min(560px,100vw);max-width:none;max-hei
 <dialog id="dH" aria-label="Yedek hatırlatması"></dialog>
 <dialog id="dY" aria-label="Yenilikler"><h2>Uygulama güncellendi</h2><p class="so" id="yNs"></p><ul id="yNe"></ul><button class="ana tam" id="yNk" style="margin-top:14px">Tamam</button></dialog>
 <dialog id="dK" aria-label="Kitap bilgisi"></dialog>
-<dialog id="dZ" aria-label="Kitabı sil"></dialog>
+<dialog id="dC" aria-label="Kapağın köşelerini düzelt"></dialog><dialog id="dZ" aria-label="Kitabı sil"></dialog>
 <datalist id="diziler"></datalist>
 
 <style>
@@ -412,9 +418,9 @@ const vid=Object.assign(document.createElement('video'),{muted:true,playsInline:
 let akis=null,tur=0,aciliyor=false,onceki=null,islenen=null,sabit=0,oynadi=true,mesgul=null,foto=null;
 const kc=document.createElement('canvas');kc.width=24;kc.height=32;const kx=kc.getContext('2d',{willReadFrequently:true});
 const durum=t=>{const e=$('vd');if(e)e.textContent=t};
-function vizor(){const v=$('vz');v.classList.toggle('oku',!!mesgul);v.innerHTML='';
- if(mesgul&&foto){const i=new Image;i.src=foto.url;i.alt='Çekilen kapak';v.append(i)}else if(akis){v.append(vid);vid.play().catch(()=>{});v.insertAdjacentHTML('beforeend','<div class="kz"></div>')}else v.innerHTML=CIZIM+'<div class="kz"></div>';
- v.insertAdjacentHTML('beforeend','<div id="vd" role="status"></div>');durum(mesgul?'Kapak okunuyor':'Kapağı çerçeveye getirin');$('vd').hidden=!mesgul&&!akis;
+function vizor(){const v=$('vz');v.classList.toggle('oku',!!mesgul);v.classList.remove('bul');$('s-tara').classList.toggle('kam',!!akis||!!mesgul);kIz=null;kSay=kYok=0;v.innerHTML='';
+ if(mesgul&&foto){const i=new Image;i.src=foto.url;i.alt='Çekilen kapak';v.append(i)}else if(akis){v.append(vid);vid.play().catch(()=>{});v.insertAdjacentHTML('beforeend','<div class="kz"></div><svg class="cer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points=""/></svg>')}else v.innerHTML=CIZIM+'<div class="kz"></div>';
+ v.insertAdjacentHTML('beforeend','<div id="vd" role="status"></div>');durum(mesgul?'Kapak okunuyor':'Kitabı çerçeveye getirin');$('vd').hidden=!mesgul&&!akis;
  $('tAlt').hidden=!!mesgul;$('oto').hidden=!!akis||!!mesgul;$('simdi').hidden=!akis&&!mesgul;$('simdi').textContent=mesgul?'Durdur':'Şimdi oku';$('cekL').hidden=!!akis;$('kpt').hidden=!akis}
 function kapat(){tur++;akis?.getTracks().forEach(t=>t.stop());akis=null;vid.srcObject=null}
 $('oto').onclick=()=>otoAc();$('kpt').onclick=()=>{kapat();vizor()};
@@ -424,13 +430,63 @@ async function otoAc(sessiz){if(akis||aciliyor)return;aciliyor=true;yz({hazirla:
  catch(e){if(!sessiz)msj('tMsj',e?.name==='NotAllowedError'?'Kamera izni verilmemiş. Adres çubuğundaki kilit simgesinden kameraya izin verin.':'Kamera açılamadı. “Fotoğraf çek” düğmesini kullanabilirsiniz.','k');vizor()}finally{aciliyor=false}}
 function kare(gen,yuk,mx){ // yalnızca ekranda görünen bölümü alır
  const w=vid.videoWidth,h=vid.videoHeight,o=gen/yuk;let a=w,b=h;if(w/h>o)a=h*o;else b=w/o;const c=document.createElement('canvas'),k=Math.min(1,mx/Math.max(a,b));c.width=a*k;c.height=b*k;c.getContext('2d').drawImage(vid,(w-a)/2,(h-b)/2,a,b,0,0,c.width,c.height);return c}
+// Kitabın kenarları her karede aranır. Hesap ayrı bir işçide yapılır, ekran takılmaz
+// Belge tarayıcı gibi çalışır: görüntüdeki düz çizgileri bulur, kitabın dört kenarını oluşturan dörtlüyü seçer.
+// d: RGBA, w×h (uzun kenarı 260 kadar). Dönen: {k:[sol üst, sağ üst, sağ alt, sol alt] 0-1 arası, p: güven} ya da null
+function kitapBul(d,w,h,hepsi){
+ const n=w*h,B=new Uint8Array(n*3),M=new Float32Array(n),S=new Int8Array(n).fill(99),A=new Uint8Array(n),EG=24,TS=.03,TN=2*EG+1,cx=w/2,cy=h/2,w3=w*3,w4=w*4;
+ for(let y=1;y<h-1;y++)for(let x=1,i=y*w+1;x<w-1;x++,i++)for(let k=0;k<3;k++){const a=i*4+k,u=a-w4,v=a+w4;B[i*3+k]=(d[u-4]+d[u]*2+d[u+4]+d[a-4]*2+d[a]*4+d[a+4]*2+d[v-4]+d[v]*2+d[v+4])>>4}
+ // Her noktada en belirgin renk kanalının eğimi ve çizginin yönü (1 yatay, 2 dikey)
+ const hist=new Uint32Array(256);
+ for(let y=2;y<h-2;y++)for(let x=2,i=y*w+2;x<w-2;x++,i++){let bm=0,gx=0,gy=0;for(let c=i*3,z=c+3;c<z;c++){const u=c-w3,v=c+w3,p=B[u+3]-B[v-3],q=B[v+3]-B[u-3],a=p+q+2*(B[c+3]-B[c-3]),b=q-p+2*(B[v]-B[u]),m=a*a+b*b;if(m>bm){bm=m;gx=a;gy=b}}
+  const m=Math.sqrt(bm)/4;M[i]=m;hist[m>255?255:m|0]++;if(m>8){const ya=Math.abs(gy)>Math.abs(gx),s=Math.round((ya?-gx/gy:-gy/gx)/TS);if(s>=-EG&&s<=EG){S[i]=s;A[i]=ya?1:2}}}
+ let t=0,es=255;while(es>9&&t<n*.18)t+=hist[es--];es=Math.min(es,34);
+ const ust=Math.max(20,es*2),HW=2*h,VW=2*w,HA=new Float32Array(TN*HW),VA=new Float32Array(TN*VW),hs=h>>1,vs=w>>1;
+ // Oylama: her kenar noktası, üzerinde olabileceği çizgilere oy verir. Ortaya yakın olan daha çok sayılır
+ for(let y=2;y<h-2;y++)for(let x=2,i=y*w+2;x<w-2;x++,i++){const m=M[i];if(m<es||!A[i])continue;const X=x-cx,Y=y-cy,r2=(X/w)**2+(Y/h)**2,o=Math.min(m,ust)*(1-r2*1.1),s=S[i],a=Math.max(-EG,s-2),z=Math.min(EG,s+2);
+  if(A[i]===1)for(let q=a;q<=z;q++){const r=Math.round(y-q*TS*X)+hs;if(r>=0&&r<HW)HA[(q+EG)*HW+r]+=o*(1-Math.abs(q-s)*.25)}
+  else for(let q=a;q<=z;q++){const r=Math.round(x-q*TS*Y)+vs;if(r>=0&&r<VW)VA[(q+EG)*VW+r]+=o*(1-Math.abs(q-s)*.25)}}
+ const tepe=(H,L,ofs,uz)=>{const c=[],W=2*L,e=es*uz*.14;for(let q=0;q<TN;q++)for(let r=1,i=q*W+1;r<W-1;r++,i++){const v=H[i];if(v*2.2<e||v<H[i-1]||v<H[i+1])continue;const t=(H[i-1]+H[i+1])*.6+v;if(t>e)c.push([t,(q-EG)*TS,r-ofs])}c.sort((a,b)=>b[0]-a[0]);const l=[];
+  // Aynı çizginin komşu oyları atılır
+  for(const x of c){if(l.length>=20)break;if(!l.some(y=>{const f=y[2]-x[2],g=(y[1]-x[1])*uz*.33;return Math.abs(f+g)<3&&Math.abs(f-g)<3}))l.push(x)}return l.sort((a,b)=>a[2]-b[2])};
+ const HL=tepe(HA,h,hs,w),VL=tepe(VA,w,vs,h),nh=HL.length,nv=VL.length;if(nh<2||nv<2)return null;
+ // Çizgi boyunca kenarın nerede gerçekten sürdüğü (birikimli toplam)
+ const des=(l,ya)=>{const L=ya?w:h,D=ya?h:w,c=ya?cx:cy,y=ya?1:2,p=new Float32Array(L+1);for(let i=0;i<L;i++){const o=Math.round(l[2]+l[1]*(i-c));let s=0;for(let j=-2;j<=2;j++){const q=o+j;if(q<0||q>=D)continue;const z=ya?q*w+i:i*w+q;if(A[z]===y){const v=Math.min(1,M[z]/(es*1.3))*(j===2||j===-2?.7:1);if(v>s)s=v}}p[i+1]=p[i]+s}return p};
+ const HP=HL.map(l=>des(l,true)),VP=VL.map(l=>des(l,false)),ora=(p,a,b)=>{const L=p.length-1;a=a<0?0:Math.round(a);b=b>L?L:Math.round(b);return b-a<4?-1:(p[b]-p[a])/(b-a)},dis=(p,a,b)=>{const z=ora(p,a,b);return z<0?.25:z};
+ const K=HL.map(H=>VL.map(V=>{const y=(H[2]+H[1]*(V[2]-V[1]*cy-cx))/(1-H[1]*V[1]),x=V[2]+V[1]*(y-cy);return x>-w*.02&&x<w*1.02&&y>-h*.02&&y<h*1.02?[x,y]:null}));
+ // Yatay kenar adayları (iki dikey arasında) ve dikey kenar adayları (iki yatay arasında) önceden puanlanır
+ const Y=[],D=[];for(let a=0;a<nh;a++){Y[a]=[];for(let c=0;c<nv;c++)for(let e=c+1;e<nv;e++){const p=K[a][c],q=K[a][e];if(!p||!q)continue;const u=q[0]-p[0];if(u<w*.2)continue;const o=ora(HP[a],p[0],q[0]);if(o>.3)Y[a][c*nv+e]=[u*Math.sqrt(1+HL[a][1]**2),o,dis(HP[a],p[0]-3-u*.13,p[0]-3)+dis(HP[a],q[0]+3,q[0]+3+u*.13)]}}
+ for(let c=0;c<nv;c++){D[c]=[];for(let a=0;a<nh;a++)for(let b=a+1;b<nh;b++){const p=K[a][c],s=K[b][c];if(!p||!s)continue;const u=s[1]-p[1];if(u<h*.18)continue;const o=ora(VP[c],p[1],s[1]);if(o>.3)D[c][a*nh+b]=[u*Math.sqrt(1+VL[c][1]**2),o,dis(VP[c],p[1]-3-u*.13,p[1]-3)+dis(VP[c],s[1]+3,s[1]+3+u*.13)]}}
+ const C=[];for(let a=0;a<nh;a++)for(const f in Y[a]){const T=Y[a][f],c=f/nv|0,e=f%nv;for(let b=a+1;b<nh;b++){const Z=Y[b][f];if(!Z)continue;const L=D[c][a*nh+b],R=D[e][a*nh+b];if(!L||!R)continue;
+  if(Math.min(T[0],Z[0])<Math.max(T[0],Z[0])*.7||Math.min(L[0],R[0])<Math.max(L[0],R[0])*.7)continue;const en=(T[0]+Z[0])/2,by=(L[0]+R[0])/2,or=en/by;if(or<.42||or>1.75||Math.abs(HL[a][1]+HL[b][1]+VL[c][1]+VL[e][1])>.5)continue;
+  const p=K[a][c],q=K[a][e],r=K[b][e],s=K[b][c],uz=Math.hypot((p[0]+q[0]+r[0]+s[0])/4/w-.5,(p[1]+q[1]+r[1]+s[1])/4/h-.5);if(uz>.26)continue;
+  const mn=Math.min(T[1],Z[1],L[1],R[1]),ort=(T[1]+Z[1]+L[1]+R[1])/4,ta=(T[2]+Z[2]+L[2]+R[2])/8,al=en*by/n,bi=or>1?1/or:or;
+  C.push({pu:ort*1.279+mn*.457-ta*.172+Math.min(.759,Math.sqrt(al))*.758+Math.exp(-(((bi-.73)/.17)**2)/2)*.107-uz*.339,mn,ta,al,k:[p,q,r,s]})}}
+ if(!C.length)return null;C.sort((a,b)=>b.pu-a.pu);let en=C[0];
+ // Kapağın içindeki süs çerçevesi ya da renk bandı değil, onu saran en dış kenar alınır
+ for(const c of C){if(c.pu<en.pu-.042||c.al<=en.al*1.03||c.al>en.al*1.225||c.mn<.962)continue;const pay=3;if(c.k[0][0]<=en.k[0][0]+pay&&c.k[0][1]<=en.k[0][1]+pay&&c.k[1][0]>=en.k[1][0]-pay&&c.k[1][1]<=en.k[1][1]+pay&&c.k[2][0]>=en.k[2][0]-pay&&c.k[2][1]>=en.k[2][1]-pay&&c.k[3][0]<=en.k[3][0]+pay&&c.k[3][1]>=en.k[3][1]-pay&&c.ta<en.ta+.16){en=c}}
+ 
+ return{k:en.k.map(([x,y])=>[Math.min(1,Math.max(0,x/w)),Math.min(1,Math.max(0,y/h))]),p:en.pu,mn:en.mn,ta:en.ta,...(hepsi?{C:C.filter(c=>c.pu>.8).slice(0,400).map(c=>({p:c.pu,k:c.k.map(([x,y])=>[Math.min(1,Math.max(0,x/w)),Math.min(1,Math.max(0,y/h))])}))}:{})}}
+const KU=260,GUVEN=k=>!!k&&k.p>1.6&&k.mn>.55;let bisci=null,bSor=null;
+function kucukKare(c){const k=Math.min(1,KU/Math.max(c.width,c.height)),z=kucult(c,KU);return[z.getContext('2d').getImageData(0,0,z.width,z.height).data,z.width,z.height]}
+function bulCanli(c){const[p,w,h]=kucukKare(c);if(bisci===null)try{bisci=new Worker(URL.createObjectURL(new Blob([kitapBul+';onmessage=e=>{const[p,w,h]=e.data;let r=null;try{r=kitapBul(p,w,h)}catch{}postMessage(r)}'],{type:'text/javascript'})));bisci.onmessage=e=>{const f=bSor;bSor=null;f?.(e.data)};bisci.onerror=()=>{bisci=false;const f=bSor;bSor=null;f?.(null)}}catch{bisci=false}
+ return bisci?new Promise(t=>{bSor=t;bisci.postMessage([p,w,h],[p.buffer])}):Promise.resolve(kitapBul(p,w,h))}
+const alanK=P=>Math.abs(P.reduce((a,p,i)=>{const n=P[(i+1)%4];return a+p[0]*n[1]-n[0]*p[1]},0)/2),uzK=(a,b)=>Math.max(...a.map((p,i)=>Math.hypot(p[0]-b[i][0],p[1]-b[i][1])));
+function cerceve(k,hazir){const v=$('vz'),e=v.querySelector('.cer');if(!e)return;v.classList.toggle('bul',!!k);if(k){e.classList.toggle('hz',hazir);e.firstChild.setAttribute('points',k.map(p=>(p[0]*100).toFixed(2)+','+(p[1]*100).toFixed(2)).join(' '))}}
 const fark=(a,b)=>{let t=0;for(let i=0;i<a.length;i++)t+=Math.abs(a[i]-b[i]);return t/a.length};
-function izle(b){if(b!==tur||!akis)return;
+let kIz=null,kSay=0,kYok=0;
+async function izle(b){if(b!==tur||!akis)return;const t0=performance.now();
  if(vid.readyState>=2&&!mesgul&&!document.querySelector('dialog[open]')){const w=vid.videoWidth,h=vid.videoHeight,s=Math.min(w,h*.75);kx.drawImage(vid,(w-s)/2,(h-s/.75)/2,s,s/.75,0,0,24,32);const p=kx.getImageData(0,0,24,32).data,g=[];for(let i=0;i<p.length;i+=4)g.push(p[i]*.3+p[i+1]*.59+p[i+2]*.11);
-  const hrk=onceki?fark(g,onceki):99,ort=g.reduce((x,y)=>x+y)/g.length,det=Math.sqrt(g.reduce((x,y)=>x+(y-ort)**2,0)/g.length);onceki=g;if(hrk>9)oynadi=true;sabit=hrk<5?sabit+1:0;
+  const hrk=onceki?fark(g,onceki):99,ort=g.reduce((x,y)=>x+y)/g.length,det=Math.sqrt(g.reduce((x,y)=>x+(y-ort)**2,0)/g.length);onceki=g;if(hrk>9)oynadi=true;sabit=hrk<6?sabit+1:0;
+  const r=$('vz').getBoundingClientRect();let k=await bulCanli(kare(r.width,r.height,KU*2)).catch(()=>null);if(b!==tur||!akis||mesgul)return void setTimeout(()=>izle(b),110);
+  if(!GUVEN(k))k=null;
+  // Köşeler art arda karelerde aynı yerdeyse kitap sabit demektir. Tek karelik kaçırma sayılmaz
+  if(k){kYok=0;kSay=kIz&&uzK(k.k,kIz)<.03?kSay+1:0;kIz=kIz&&kSay?k.k.map((p,i)=>p.map((x,j)=>x*.6+kIz[i][j]*.4)):k.k}else if(++kYok>2){kIz=null;kSay=0}
   // Aynı görüntü yeniden gönderilmesin: sahne değişmeden yeni okuma yapılmaz.
-  if(oynadi&&det>24&&(!islenen||fark(g,islenen)>16)){if(sabit>=2){islenen=g;oynadi=false;sabit=0;cekCanli(true)}else durum(sabit?'Sabit tutun':'Kapağı çerçeveye getirin')}}
- setTimeout(()=>izle(b),110)}
+  const yeni=oynadi&&(!islenen||fark(g,islenen)>13),ufak=kIz&&alanK(kIz)<.13;cerceve(yeni?kIz:null,kSay>1&&!ufak);
+  if(yeni&&det>14){if(kIz&&!ufak&&kSay>=3&&hrk<6||!kIz&&det>24&&sabit>=14){islenen=g;oynadi=false;sabit=kSay=0;kIz=null;cekCanli(true)}else durum(ufak?'Biraz yaklaşın':kIz?'Kitap bulundu, sabit tutun':sabit>4?'Dört kenarı da görünsün':'Kitabı çerçeveye getirin')}
+  else if(!yeni)durum('Sıradaki kitabı gösterin')}
+ setTimeout(()=>izle(b),Math.max(30,130-(performance.now()-t0)))}
 function cekCanli(oto){const r=$('vz').getBoundingClientRect();if(vid.readyState<2)return;oku(kare(r.width,r.height,1500),false,oto)}
 $('simdi').onclick=()=>{if(mesgul){mesgul.abort();return}islenen=onceki;oynadi=false;cekCanli()};
 $('cek').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const k=Math.min(1,1500/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);oku(c)}catch{msj('tMsj','Fotoğraf açılamadı. Yeniden çekin.','k')}finally{URL.revokeObjectURL(u)}};
@@ -447,7 +503,7 @@ function koseBul(r){const s=v=>typeof v==='number'&&v>=-20&&v<=1020,q=v=>Math.mi
  if(K&&(!duz(K)||alan(K)<.02))K=null;if(K&&B){const x=K.map(p=>p[0]),y=K.map(p=>p[1]),o=Math.max(Math.abs(Math.min(...x)-B[0][0]),Math.abs(Math.max(...x)-B[1][0]),Math.abs(Math.min(...y)-B[0][1]),Math.abs(Math.max(...y)-B[2][1]));if(o>.08)K=null}
  if(!K&&!B&&Array.isArray(k)&&k.length===4&&k.every(p=>Array.isArray(p)&&p.length===2&&p.every(s))){const x=k.map(p=>q(p[1])),y=k.map(p=>q(p[0])),[a,b,c,d]=[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)];if(c-a>.12&&d-b>.12)B=[[a,b],[c,b],[c,d],[a,d]]}
  return K||B}
-function kenarOturt(c,P){const z=kucult(c,360),w=z.width,h=z.height,d=z.getContext('2d').getImageData(0,0,w,h).data,p=P.map(([x,y])=>[x*w,y*h]),boy=Math.min(Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]),Math.hypot(p[3][0]-p[0][0],p[3][1]-p[0][1])),R=Math.max(3,Math.round(boy*.075)),L=[];
+function kenarOturt(c,P,pay_=.075){const z=kucult(c,360),w=z.width,h=z.height,d=z.getContext('2d').getImageData(0,0,w,h).data,p=P.map(([x,y])=>[x*w,y*h]),boy=Math.min(Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]),Math.hypot(p[3][0]-p[0][0],p[3][1]-p[0][1])),R=Math.max(3,Math.round(boy*pay_)),L=[];
  const al=(x,y,k)=>d[(Math.min(h-1,Math.max(0,Math.round(y)))*w+Math.min(w-1,Math.max(0,Math.round(x))))*4+k];
  for(let i=0;i<4;i++){const a=p[i],b=p[(i+1)%4],u=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=(b[1]-a[1])/u,ny=-(b[0]-a[0])/u,N=Math.min(64,Math.max(24,Math.round(u/3))),M=2*R+1,g=new Float32Array(N*M);
   for(let j=0;j<N;j++){const t=.06+.88*j/(N-1);for(let o=-R;o<=R;o++){const x=a[0]+(b[0]-a[0])*t+nx*o,y=a[1]+(b[1]-a[1])*t+ny*o;if(x<1||y<1||x>w-2||y>h-2)continue;let s=0;for(let k=0;k<3;k++)s+=Math.abs(al(x+nx*1.2,y+ny*1.2,k)-al(x-nx*1.2,y-ny*1.2,k));g[j*M+o+R]=Math.min(s,110)}}
@@ -462,7 +518,21 @@ function kapakDuzelt(c,P){const e=(a,b)=>Math.hypot((P[a][0]-P[b][0])*c.width,(P
  for(let y=0,i=0;y<o.height;y++){const v=pay+(1-2*pay)*(y+.5)/o.height;for(let x=0;x<o.width;x++,i+=4){const u=pay+(1-2*pay)*(x+.5)/o.width,t=g*u+k*v+1,sx=Math.min(w-1.001,Math.max(0,(A*u+B*v+a[0])/t-.5)),sy=Math.min(h-1.001,Math.max(0,(E*u+F*v+a[1])/t-.5)),ix=sx|0,iy=sy|0,fx=sx-ix,fy=sy-iy,n=(iy*w+ix)*4,m=n+w*4;for(let c=0;c<3;c++)r[i+c]=(s[n+c]*(1-fx)+s[n+4+c]*fx)*(1-fy)+(s[m+c]*(1-fx)+s[m+4+c]*fx)*fy;r[i+3]=255}}
  q.putImageData(I,0,0);const l=document.createElement('canvas');l.width=W;l.height=H;const lx=l.getContext('2d');lx.imageSmoothingQuality='high';lx.drawImage(o,0,0,W,H);return l}
 const sigdir=c=>{for(const q of[.74,.62,.5,.38]){const u=c.toDataURL('image/jpeg',q);if(u.length<24000)return u}return kucult(c,150).toDataURL('image/jpeg',.6)};
-function kapakAyir(c,r){try{const P=koseBul(r);if(P)return sigdir(kapakDuzelt(c,kenarOturt(c,P)))}catch{}return null}
+// Çekilen fotoğrafta kitap bulunduysa yapay zekâya yalnızca kitap ve çevresindeki dar bir pay gönderilir
+function fotoHazir(c){foto={c,kucuk:'',aday:[],yer:null,P:null,g:c,o:[0,0,1,1]};try{const[p,w,h]=kucukKare(c),r=kitapBul(p,w,h,true);foto.aday=r?.C||[];if(GUVEN(r)&&alanK(r.k)>.1){foto.yer=r.k;const X=r.k.map(q=>q[0]),Y=r.k.map(q=>q[1]),a=Math.min(...X),b=Math.min(...Y),e=Math.max(...X),f=Math.max(...Y),px=(e-a)*.2,py=(f-b)*.2,x=Math.max(0,a-px),y=Math.max(0,b-py),o=[x,y,Math.min(1,e+px)-x,Math.min(1,f+py)-y],z=document.createElement('canvas');z.width=Math.round(o[2]*c.width);z.height=Math.round(o[3]*c.height);z.getContext('2d').drawImage(c,-o[0]*c.width,-o[1]*c.height);foto.g=z;foto.o=o}}catch{}
+ foto.url=kucult(foto.g,860).toDataURL('image/jpeg',.76);foto.hizli=foto.url.split(',')[1]}
+// Hangi kitap olduğunu yapay zekâ söyler, tam kenarını bulunan çizgiler verir
+function kapakYeri(r){const o=foto.o,P=koseBul(r)?.map(([x,y])=>[o[0]+x*o[2],o[1]+y*o[3]]),en=foto.c.width/foto.c.height;if(!P)return foto.yer&&kenarOturt(foto.c,foto.yer,.02);
+ const uz=(a,b)=>Math.hypot((a[0]-b[0])*Math.min(1,en),(a[1]-b[1])*Math.min(1,1/en));let sec=null,ep=9;
+ for(const a of foto.aday)for(let d=0;d<4;d++){const k=[0,1,2,3].map(i=>a.k[(i+d)%4]),u=k.map((q,i)=>uz(q,P[i]));if(Math.max(...u)>.1)continue;const t=(u[0]+u[1]+u[2]+u[3])*1.5-a.p*.5;if(t<ep){ep=t;sec=k}}
+ return kenarOturt(foto.c,sec||P,sec?.02:.075)}
+function kapakAyir(r){try{const P=kapakYeri(r);if(P){foto.P=P;return sigdir(kapakDuzelt(foto.c,P))}}catch{}return null}
+// Kapağın köşeleri elle de düzeltilebilir
+function kirpAc(){if(!foto?.c)return;const d=$('dC');let P=(foto.P||foto.yer||[[.15,.1],[.85,.1],[.85,.9],[.15,.9]]).map(q=>[...q]);d.innerHTML='<h2>Kapağın köşeleri</h2><p class="so">Yuvarlakları kitabın köşelerine sürükleyin.</p><div class="krp"><div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon/></svg>'+'<button type="button" class="kos"></button>'.repeat(4)+'</div></div><div class="iki"><button type="button" id="crD">Döndür</button><button type="button" id="crV">Vazgeç</button></div><button type="button" class="ana tam" id="crT" style="margin-top:8px">Kapağı böyle al</button>';
+ const a=d.querySelector('.krp>div'),K=[...a.querySelectorAll('.kos')],g=kucult(foto.c,900);a.prepend(g);const yk=Math.max(180,innerHeight-250),gn=Math.min(innerWidth-60,440),k=Math.min(gn/g.width,yk/g.height);a.style.width=g.width*k+'px';a.style.height=g.height*k+'px';
+ const ciz=()=>{a.querySelector('polygon').setAttribute('points',P.map(q=>q[0]*100+','+q[1]*100).join(' '));K.forEach((b,i)=>{b.style.left=P[i][0]*100+'%';b.style.top=P[i][1]*100+'%';b.classList.toggle('ilk',i===0);b.setAttribute('aria-label',['Sol üst','Sağ üst','Sağ alt','Sol alt'][i]+' köşe')})};
+ K.forEach((b,i)=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);const r=a.getBoundingClientRect(),f=[P[i][0]-(e.clientX-r.left)/r.width,P[i][1]-(e.clientY-r.top)/r.height];b.onpointermove=e=>{P[i]=[(e.clientX-r.left)/r.width+f[0],(e.clientY-r.top)/r.height+f[1]].map(x=>Math.min(1,Math.max(0,x)));ciz()}};b.onpointerup=b.onpointercancel=()=>b.onpointermove=null;b.onkeydown=e=>{const h={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(h){e.preventDefault();P[i]=P[i].map((x,j)=>Math.min(1,Math.max(0,x+h[j]*.005)));ciz()}}});
+ ciz();$('crD').onclick=()=>{P=[P[3],P[0],P[1],P[2]];ciz()};$('crV').onclick=()=>d.close();$('crT').onclick=()=>{foto.P=P;foto.kucuk=sigdir(kapakDuzelt(foto.c,P));const i=$('yK').querySelector('img');if(i)i.src=foto.kucuk;d.close()};d.showModal()}
 // Köşe bilgisi gelmezse fotoğrafın ortası alınır
 function ortaKes(c){const k=document.createElement('canvas'),o=Math.max(180/c.width,KKB/c.height);k.width=180;k.height=KKB;const x=k.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,(180-c.width*o)/2,(KKB-c.height*o)/2,c.width*o,c.height*o);return sigdir(k)}
 
@@ -472,11 +542,11 @@ async function yz(g,signal){const{data:{session:o}}=await sb.auth.getSession();i
 const hizOku=()=>{try{return JSON.parse(YR.al('hiz')||'[]')}catch{return[]}},hizYaz=(t,y)=>YR.koy('hiz',JSON.stringify([...hizOku(),[Math.round(t),Math.round(y||0)]].slice(-10)));
 const metin=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 async function oku(c,dikkat=false,oto=false){if(mesgul)return;const ctl=mesgul=new AbortController();msj('tMsj','');
- try{if(c){const u=kucult(c,860).toDataURL('image/jpeg',.74);foto={url:u,hizli:u.split(',')[1]};foto.c=c;foto.kucuk='';cal('cek')}
+ try{if(c){cal('cek');fotoHazir(c)}
   vizor();if(dikkat){$('yTek').disabled=true;$('yTek').textContent='Okunuyor'}
-  const t0=performance.now(),r=await yz({resim:dikkat?foto.c.toDataURL('image/jpeg',.82).split(',')[1]:foto.hizli,dikkat},ctl.signal);if(!dikkat)hizYaz(performance.now()-t0,r?.sure);
+  const t0=performance.now(),r=await yz({resim:dikkat?foto.g.toDataURL('image/jpeg',.82).split(',')[1]:foto.hizli,dikkat},ctl.signal);if(!dikkat)hizYaz(performance.now()-t0,r?.sure);
   if(!r||r.kitap===false||!metin(r.ad,200)){if(dikkat)msj('yM','Kapaktan daha fazlası okunamadı. Bilgileri elle yazabilirsiniz.','k');else if(!oto)cal('hata'),msj('tMsj','Fotoğrafta okunabilen bir kitap adı bulunamadı. Kapağı yaklaştırıp yeniden deneyin.','k');return}
-  const b={ad:metin(r.ad,200),yazar:metin(r.yazar,120),yayinevi:metin(r.yayinevi,120),tur:grupBul(metin(r.tur,60)),duzey:duzBul(metin(r.duzey,20)),dizi:diziBul(r.dizi)};const kes=kapakAyir(foto.c,r);if(kes||!foto.kucuk)foto.kucuk=kes||ortaKes(foto.c);navigator.vibrate?.(50);if(dikkat&&$('yF').open){const i=$('yK').querySelector('img');if(i)i.src=foto.kucuk;yaz(b);tekrarMi()}else if(!dikkat)ac(b,true);cal($('yFrm').classList.contains('dur')?'uyari':'bulundu')
+  const b={ad:metin(r.ad,200),yazar:metin(r.yazar,120),yayinevi:metin(r.yayinevi,120),tur:grupBul(metin(r.tur,60)),duzey:duzBul(metin(r.duzey,20)),dizi:diziBul(r.dizi)};const kes=kapakAyir(r);if(kes||!foto.kucuk)foto.kucuk=kes||ortaKes(foto.c);navigator.vibrate?.(50);if(dikkat&&$('yF').open){const i=$('yK').querySelector('img');if(i)i.src=foto.kucuk;yaz(b);tekrarMi()}else if(!dikkat)ac(b,true);cal($('yFrm').classList.contains('dur')?'uyari':'bulundu')
  }catch(e){if(!ctl.signal.aborted)msj(dikkat?'yM':'tMsj',esc(trH(e)),'k')}
  finally{mesgul=null;$('yTek').disabled=false;$('yTek').textContent='Daha dikkatli oku';vizor()}}
 
@@ -531,9 +601,11 @@ function yaz(b){$('y-ad').value=b.ad||'';$('y-yazar').value=b.yazar||'';$('y-yay
 const diziL=()=>[...new Set(D.kitaplar.map(k=>k.dizi).filter(Boolean))].sort(sinSira),diziDol=()=>$('diziler').innerHTML=diziL().map(x=>`<option value="${esc(x)}">`).join('');
 const esi=()=>{const a=sade(al('ad')),y=sade(al('yazar'));return a&&D.kitaplar.find(k=>sade(k.ad)===a&&(!y||!k.yazar||sade(k.yazar)===y)&&D.kopyalar.some(c=>c.kitap===k.id))};
 function noCiz(){const l=bosNolar(adet);$('yN').textContent=no4(l[0])+(adet>1?'–'+no4(l[adet-1]):'');$('yN').style.fontSize=adet>1?'30px':'';$('yA').textContent=adet;$('yD').textContent=ortak()?'Etiketi kaydettikten sonra yapıştırın':adet>1?'Etiketleri sırayla yapıştırın':'Bu etiketi yapıştırın';$('yNb').textContent=ortak()?'Sıradaki etiket':'Etiket numarası'}
-function ac(b,r){resimli=r;adet=1;onay=0;yaz(b);kunSil();for(const x of['isbn','yil','bno'])$('y-'+x).value='';kopyaK=0;$('yF').querySelector('.knm').hidden=true;$('y-raf').value=YR.al('raf')||'';$('yK').innerHTML=r?`<img alt="Çekilen kapak" src="${foto.kucuk}">`:'<span class="kp" style="background:#E8402F">+</span>';$('yTek').hidden=!r;canli=!!akis;kapat();$('ySade').hidden=!r||ortak();$('yVaz').style.gridColumn=r&&!ortak()?'':'1/-1';noCiz();tekrarMi();$('yF').showModal();$('yF').scrollTop=0;if(!r)$('y-ad').focus();else document.activeElement?.blur()}
+// Her kitap formunun kendi kimliği vardır; cevap gelmeden bağlantı koparsa yeniden Kaydet ikinci kayıt açmaz
+let istek='',istekB='';const kimlik=()=>crypto.randomUUID?.()||'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+function ac(b,r){resimli=r;istek=kimlik();istekB='';adet=1;onay=0;yaz(b);kunSil();for(const x of['isbn','yil','bno'])$('y-'+x).value='';kopyaK=0;$('yF').querySelector('.knm').hidden=true;$('y-raf').value=YR.al('raf')||'';$('yK').innerHTML=r?`<button type="button" id="yKr" aria-label="Kapağın köşelerini düzelt"><img alt="Çekilen kapak" src="${foto.kucuk}"><span>Kırp</span></button>`:'<span class="kp" style="background:#E8402F">+</span>';$('yTek').hidden=!r;canli=!!akis;kapat();$('ySade').hidden=!r||ortak();$('yVaz').style.gridColumn=r&&!ortak()?'':'1/-1';noCiz();tekrarMi();$('yF').showModal();$('yF').scrollTop=0;if(!r)$('y-ad').focus();else document.activeElement?.blur()}
 $('elle').onclick=()=>ac({},false);$('az').onclick=()=>{adet=Math.max(1,adet-1);noCiz()};$('cok').onclick=()=>{adet=Math.min(50,adet+1);noCiz()};
-$('y-ad').oninput=$('y-yazar').oninput=tekrarMi;$('y-isbn').onchange=()=>{const i=isbnDuz(al('isbn'));if(i)$('y-isbn').value=i;tekrarMi()};$('yTek').onclick=()=>oku(null,true);$('yVaz').onclick=()=>$('yF').close();
+$('y-ad').oninput=$('y-yazar').oninput=tekrarMi;$('yK').onclick=e=>{if(e.target.closest('#yKr'))kirpAc()};$('y-isbn').onchange=()=>{const i=isbnDuz(al('isbn'));if(i)$('y-isbn').value=i;tekrarMi()};$('yTek').onclick=()=>oku(null,true);$('yVaz').onclick=()=>$('yF').close();
 $('yF').addEventListener('close',()=>{mesgul?.abort();kunSil()});
 let kayitta=false;async function kaydet(){if(kayitta)return false;
  // Künye hâlâ okunuyorsa en çok 8 saniye beklenir
@@ -541,9 +613,9 @@ let kayitta=false;async function kaydet(){if(kayitta)return false;
  const ad=al('ad');if(!ad){msj('yM','Kitabın adını yazın.','k');$('y-ad').focus();return false}tekrarMi();if($('yKay').disabled){$('yF').scrollTop=0;return false}
  let kn;try{kn=kunyeAl(al('isbn'),al('yil'),al('bno'))}catch(x){cal('hata');msj('yM',esc(x.message),'k');$('yF').scrollTop=0;return false}
  kayitta=true;const tr_=al('tur'),B=[$('yKay'),$('ySade')],m=$('yKay').textContent,ot=ortak();let l=bosNolar(adet);B.forEach(b=>b.disabled=true);$('yKay').textContent='Kaydediliyor';
- try{const r=await rpc('kitap_ekle',{p_nolar:ot?null:l,p_bilgi:{ad,adet,...kn,kopya:bz&&kopyaK===bz.k.id?kopyaK:null,yazar:al('yazar'),yayinevi:al('yay'),tur:al('tur'),duzey:al('duz'),dizi:diziBul(al('dizi')),raf:al('raf'),kaynak:resimli?'kapak':'elle'},p_resim:resimli?foto.kucuk:null});
-  if(ot){l=r.nolar;D.ayar.sira_no=l[l.length-1]+1}sira=l[l.length-1]+1;if(!ot)YR.koy(sKey(),sira);YR.koy('raf',al('raf'));if(resimli&&!RS.get(r.kitap_id))RS.set(r.kitap_id,foto.kucuk);$('yF').close();navigator.vibrate?.(60);cal('kaydet');if(ot)etiketDe(l,ad,!r.kunye&&Object.values(kn).some(Boolean),tr_);else msj('tMsj',`${l.map(no4).join(', ')} kaydedildi: ${esc(ad)}`,'i');taze().then(()=>taraCiz(l.length)).catch(()=>{});return true}
- catch(e){const t=trH(e);if(/zaten kayıtlı/.test(t)){await taze().catch(()=>{});noCiz();msj('yM',`${esc(t)}. Sıradaki boş numara ${no4(bosNolar(1)[0])}. Etiketinizle aynı değilse Ayarlar’dan düzeltin.`,'k')}else msj('yM',esc(t),'k');$('yF').scrollTop=0;return false}
+ try{const bl={ad,adet,...kn,kopya:bz&&kopyaK===bz.k.id?kopyaK:null,yazar:al('yazar'),yayinevi:al('yay'),tur:al('tur'),duzey:al('duz'),dizi:diziBul(al('dizi')),raf:al('raf'),kaynak:resimli?'kapak':'elle'},yB=JSON.stringify(bl);if(!istekB)istekB=yB;const r=await rpc('kitap_ekle',{p_nolar:ot?null:l,p_bilgi:{...bl,istek},p_resim:resimli?foto.kucuk:null}),dgs=r.tekrar&&istekB!==yB;if(r.tekrar)l=r.nolar;
+  if(ot){l=r.nolar;D.ayar.sira_no=l[l.length-1]+1}sira=l[l.length-1]+1;if(!ot)YR.koy(sKey(),sira);YR.koy('raf',al('raf'));if(resimli&&!RS.get(r.kitap_id))RS.set(r.kitap_id,foto.kucuk);$('yF').close();navigator.vibrate?.(60);cal('kaydet');if(dgs)setTimeout(()=>msj('tMsj','Kitap ilk denemede kaydedilmiş. Sonradan değiştirdiğiniz bilgiler işlenmedi; Kitaplar bölümünden düzeltin.','k'),50);if(ot)etiketDe(l,ad,!r.kunye&&Object.values(kn).some(Boolean),tr_);else msj('tMsj',`${l.map(no4).join(', ')} kaydedildi: ${esc(ad)}`,'i');taze().then(()=>taraCiz(l.length)).catch(()=>{});return true}
+ catch(e){const kop=/Failed to fetch|NetworkError|Load failed/i.test(e?.message||e),t=kop?'Bağlantı koptu, kaydın ulaşıp ulaşmadığı bilinmiyor. İnternet gelince yeniden Kaydet’e basın.':trH(e);if(!kop)istekB='';if(/zaten kayıtlı/.test(t)){await taze().catch(()=>{});noCiz();msj('yM',`${esc(t)}. Sıradaki boş numara ${no4(bosNolar(1)[0])}. Etiketinizle aynı değilse Ayarlar’dan düzeltin.`,'k')}else msj('yM',esc(t),'k');$('yF').scrollTop=0;return false}
  finally{kayitta=false;B.forEach(b=>b.disabled=false);$('yKay').textContent=m}}
 $('yFrm').onsubmit=e=>{e.preventDefault();kaydet()};
 // Kamera yalnızca istenince yeniden açılır.
@@ -560,13 +632,15 @@ const satir=(k,s)=>`<li><button class="st" style="--gr:${GM.get(k.tur)?.[1]||'#7
 
 // ---- kitaplar ----
 let kLimit=60,kSec=null,kSuz=[];const kF={g:'',d:'',dz:'',diz:false,kim:''},YOK='Grupsuz';
+// Her karşılaştırmada yeniden kurulmasın diye sıralayıcı bir kez hazırlanır
+const SRL=new Intl.Collator('tr',{numeric:true}),adSr=SRL.compare;
 function kitapCiz(){const q=sade($('ara').value).split(' ').filter(Boolean),m=new Map;for(const c of D.kopyalar)m.set(c.kitap,[...(m.get(c.kitap)||[]),c]);const v=new Set(D.odunc.map(o=>o.no)),
  A=D.kitaplar.filter(k=>m.has(k.id)&&(!kF.dz||k.dizi===kF.dz)&&(!kF.kim||m.get(k.id).some(c=>c.kim===kF.kim))&&q.every(p=>sade([k.ad,k.yazar,k.yayinevi,k.tur,k.duzey,k.dizi].join(' ')).includes(p)||(k.isbn&&/^[\d-]{4,}$/.test(p)&&k.isbn.includes(p.replace(/-/g,'')))||(/^\d+$/.test(p)&&m.get(k.id).some(c=>c.no===+p)))),gr=k=>k.tur||YOK;
  // Her filtredeki sayı, öteki filtre uygulandıktan sonra kalan kitapları gösterir
  const dA=A.filter(k=>!kF.d||k.duzey===kF.d),gs=say(dA,gr),gm=new Map(gs);if(kF.g&&!gm.has(kF.g))gm.set(kF.g,0);
  const kay=$('kG').scrollLeft;$('kG').innerHTML=[['',dA.length],...[...GRUP.map(g=>g[0]),YOK].filter(g=>gm.has(g)).map(g=>[g,gm.get(g)])].map(([g,n])=>{const x=GM.get(g);return`<button data-g="${g}" aria-pressed="${kF.g===g}" ${x?`style="--gr:${x[1]};--gy:${x[2]||'#fff'}"`:''}>${x?`<i style="background:${x[1]}"></i>`:''}${g||'Tüm gruplar'} <b>${n.toLocaleString('tr')}</b></button>`}).join('');$('kG').scrollLeft=kay;
  $('kD').innerHTML=[['','Tümü'],...DUZ.map((d,i)=>[d,i?i:'Ana'])].map(([d,t])=>`<button data-d="${d}" aria-pressed="${kF.d===d}" aria-label="${d||'Tüm sınıflar'}">${t}</button>`).join('');$('kZ').setAttribute('aria-pressed',kF.diz||!!kF.dz);
- const l=dA.filter(k=>!kF.g||gr(k)===kF.g).sort((a,b)=>a.ad.localeCompare(b.ad,'tr',{numeric:true}));kSuz=l;$('kI').hidden=!odnY()||!D.kopyalar.length;$('kS').hidden=!odnY()||kF.diz||!D.kitaplar.length;$('kS').textContent=kSec?'Bitti':'Seç';$('kT').hidden=!kSec;
+ const l=dA.filter(k=>!kF.g||gr(k)===kF.g).sort((a,b)=>adSr(a.ad,b.ad));kSuz=l;$('kI').hidden=!odnY()||!D.kopyalar.length;$('kS').hidden=!odnY()||kF.diz||!D.kitaplar.length;$('kS').textContent=kSec?'Bitti':'Seç';$('kT').hidden=!kSec;
  if(kF.diz){const z=new Map;for(const k of l)if(k.dizi)z.set(k.dizi,[...(z.get(k.dizi)||[]),k]);$('kSay').textContent=`${z.size} dizi`;$('kL').innerHTML=[...z].sort((a,b)=>sinSira(a[0],b[0])).map(([d,x])=>`<li><button class="st" style="--gr:${GM.get(x[0].tur)?.[1]||'#7b8a91'}" data-z="${esc(d)}">${kapak(x[0])}<span class="g"><b>${esc(d)}</b><span class="so">${x.slice(0,3).map(k=>esc(k.ad.replace(d,'').replace(/^[\s\-–:]+/,'')||k.ad)).join(', ')}${x.length>3?'…':''}</span></span><span class="no">${x.length} kitap</span></button></li>`).join('')||'<li class="so" style="padding:12px 0">Bu seçimde dizi yok. Kapakta dizi adı yazıyorsa tararken kendiliğinden eklenir.</li>';resimler();return}
  $('kSay').textContent=D.kitaplar.length?`${l.length.toLocaleString('tr')} eser`:'Henüz kitap yok. Tara bölümünden ilk kitabı ekleyin.';
  $('kL').innerHTML=(kF.dz?`<li class="gec"><b>${esc(kF.dz)}</b><button class="kck" data-zk>Diziler</button></li>`:'')+(kF.kim?`<li class="gec"><b>${esc(kisi(kF.kim))} ekledi</b><button class="kck" data-ks>Hepsini göster</button></li>`:'')+l.slice(0,kLimit).map(k=>{const c=m.get(k.id),r=c.filter(x=>!v.has(x.no)&&x.durum==='aktif').length;return kSec?`<li><label class="st" style="--gr:${GM.get(k.tur)?.[1]||'#7b8a91'}"><input type="checkbox" data-sc="${k.id}" ${kSec.has(k.id)?'checked':''}>${kapak(k)}<span class="g"><b>${esc(k.ad)}</b><span class="so">${esc(k.yazar)||'Yazar eksik'}</span>${grEt(k)}</span></label></li>`:satir(k,`<span class="no ${r?'':'k'}">${c.length>1?`${r}/${c.length} rafta`:r?no4(c[0].no):c[0].durum==='kayip'?'Kayıp':'Dışarıda'}</span>`)}).join('')+(l.length>kLimit?'<li><button id="dahaK" style="width:100%;margin-top:12px">Daha fazla göster</button></li>':'')||(D.kitaplar.length?'<li class="so" style="padding:12px 0">Bu seçime uyan kitap yok.</li>':'');if($('dahaK'))$('dahaK').onclick=()=>{kLimit+=60;kitapCiz()};
@@ -873,7 +947,7 @@ const grL=(a,s,b,a2,b2)=>({bas:[b,'No','Kitap adı','Yazar',b2,'Durum'],gen:[18,
 const yilS=l=>say(l,c=>String(ktp(c.kitap)?.baski_yili||'Belirtilmemiş')).sort((a,b)=>(+b[0]||0)-(+a[0]||0));
 const RP=[['Kitaplar'],
  ['kitap','Kitap defteri, numara sırasıyla','',()=>({bas:['No','Kitap adı','Yazar','Yayınevi','ISBN','Baskı yılı','Basım','Grup','Raf','Durum'],gen:[7,34,22,20,15,8,8,17,7,11],satir:kopL().map(c=>{const k=ktp(c.kitap)||{};return[no4(c.no),k.ad,k.yazar,k.yayinevi,k.isbn,k.baski_yili,k.baski_no,k.tur,c.raf,durumY(c)]})})],
- ['alfabe','Kitap listesi, alfabetik','',()=>{const m=new Map;for(const c of kopL())m.set(c.kitap,[...(m.get(c.kitap)||[]),c.no]);return{bas:['Kitap adı','Yazar','Yayınevi','ISBN','Baskı yılı','Basım','Grup','Adet','Etiketler'],gen:[36,23,21,15,8,8,18,7,20],satir:[...m].map(([i,n])=>[ktp(i),n]).sort((a,b)=>a[0].ad.localeCompare(b[0].ad,'tr')).map(([k,n])=>[k.ad,k.yazar,k.yayinevi,k.isbn,k.baski_yili,k.baski_no,k.tur,n.length,n.map(no4).join(', ')])}}],
+ ['alfabe','Kitap listesi, alfabetik','',()=>{const m=new Map;for(const c of kopL())m.set(c.kitap,[...(m.get(c.kitap)||[]),c.no]);return{bas:['Kitap adı','Yazar','Yayınevi','ISBN','Baskı yılı','Basım','Grup','Adet','Etiketler'],gen:[36,23,21,15,8,8,18,7,20],satir:[...m].map(([i,n])=>[ktp(i),n]).sort((a,b)=>adSr(a[0].ad,b[0].ad)).map(([k,n])=>[k.ad,k.yazar,k.yayinevi,k.isbn,k.baski_yili,k.baski_no,k.tur,n.length,n.map(no4).join(', ')])}}],
  ['raf','Raf listesi','',()=>{const s=kopS(kopL().sort((a,b)=>sinSira(a.raf||'~',b.raf||'~')||a.no-b.no));return{bas:['Raf',...s.bas.filter(x=>x!=='Raf')],gen:[7,7,40,24,22,14,10],satir:s.satir.map(x=>[x[5]||'Yazılmamış',...x.slice(0,5),x[6]])}}],
  ['tur','Gruplara göre dağılım','',()=>dag('Grup',say(D.kopyalar,c=>ktp(c.kitap)?.tur||YOK))],
  ['grup','Gruplara göre kitap listesi','',()=>grL('tur',GRUP.map(g=>g[0]),'Grup','duzey','Uygun sınıf')],
@@ -1045,7 +1119,7 @@ acilis(hizliAc?{...AC,sure:0}:AC,null,new Promise(t=>addEventListener('DOMConten
 
 // ---- sürüm ve yenileme ----
 // Her güncellemede SURUM ve YENILIK değiştirilir; kullanıcı güncellemeden sonra bir kez görür.
-const SURUM='22.12.2026 – 24',YENILIK=['Katalog telefonda çok daha az yer kaplıyor, paylaşma mesajı yenilendi.'];
+const SURUM='23.12.2026 – 25',YENILIK=['Kapak tarama belge tarayıcı gibi çalışıyor: kitabın kenarlarını bulur, çerçeve yeşile dönünce kendisi çeker.','Kapak yanlış kesilirse resmine dokunup köşelerini düzeltebilirsiniz.','Kitaplar bölümü daha hızlı açılıyor. İnternet koparsa aynı kitap iki kez kaydedilmez.'];
 $('srY').textContent='Sürüm '+SURUM;
 const sesCiz=()=>{$('sesD').textContent=sesAcik()?'Açık':'Kapalı';$('sesD').setAttribute('aria-pressed',sesAcik())};sesCiz();$('sesD').onclick=()=>{YR.koy('ses',sesAcik()?'0':'1');sesCiz();cal('kaydet')};
 function yeniNe(){if(!BEN?.aktif)return;const e=YR.al('surumu');YR.koy('surumu',SURUM);if(e===SURUM||(!e&&!sira)||document.querySelector('dialog[open]'))return;$('yNs').textContent='Sürüm '+SURUM;$('yNe').innerHTML=YENILIK.map(x=>`<li>${esc(x)}</li>`).join('');const ac=()=>document.querySelector('#acl')?setTimeout(ac,300):!document.querySelector('dialog[open]')&&$('dY').showModal();ac()}
