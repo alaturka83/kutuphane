@@ -2,84 +2,120 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="simge.png"><link rel="apple-touch-icon" href="simge.png"><meta name="theme-color" content="#2743E3"><meta name="robots" content="noindex">
-<title>Okul kütüphanesi</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="simge-192.png"><link rel="apple-touch-icon" href="simge-192.png"><meta name="theme-color" content="#0061A8"><meta name="apple-mobile-web-app-title" content="Kütüphane"><meta name="robots" content="noindex">
+<title>Okul Kütüphanesi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,500;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--kart:light-dark(#F1F3FE,#1b2033);--ink:light-dark(#141a3a,#eef0ff);--soluk:light-dark(#575e82,#a9b0d3);--ciz:light-dark(#d5daf3,#343b5a);--mavi:#2743E3;--koyu:#1a2fae;--sari:#FFC931;--mercan:#E8402F;--vurgu:light-dark(#2743E3,#98a7ff);--iyi:light-dark(#0c6b45,#7be0b2);--iyiz:light-dark(#dcf6ea,#123528);--kot:light-dark(#b02416,#ff9d92);--kotz:light-dark(#ffe8e5,#421b18)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1720);--kart:light-dark(#EAF4FA,#182836);--ink:light-dark(#0b2338,#eaf4fb);--soluk:light-dark(#4d6679,#a3bccd);--ciz:light-dark(#cfe0ec,#2c4356);--mavi:#0061A8;--koyu:#004A82;--sari:#FFE01B;--vurgu:light-dark(#0061A8,#7cc8f2);--iyi:light-dark(#0c6b45,#7be0b2);--iyiz:light-dark(#dcf6ea,#123528);--kot:light-dark(#b02416,#ff9d92);--kotz:light-dark(#ffe8e5,#421b18)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:88px;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,.b{font-family:"Baloo 2","Nunito Sans",sans-serif;line-height:1.1;margin:0}h2{font-size:32px;font-weight:800;margin-bottom:14px}h3{font-size:20px;font-weight:700;margin-bottom:8px}
-button,.dg{font:800 16px "Nunito Sans",sans-serif;border:0;border-radius:14px;min-height:50px;padding:12px 18px;background:var(--kart);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
-.ana{background:var(--mavi);color:#fff}.sar{background:var(--sari);color:#201900}.kck{min-height:44px;padding:8px 14px;font-size:15px}.teh{color:var(--kot)}button:disabled{opacity:.55}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Nunito Sans",system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",sans-serif;line-height:1.1;margin:0}h2{font-size:25px;font-weight:800;margin-bottom:10px}h3{font-size:18px;font-weight:700;margin:0 0 6px}p{margin:0 0 10px}
+button,.dg{font:800 16px "Nunito Sans",sans-serif;border:0;border-radius:14px;min-height:48px;padding:10px 16px;background:var(--kart);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.ana{background:var(--mavi);color:#fff}.sar{background:var(--sari);color:#1c1a00}.kck{min-height:44px;padding:8px 12px;font-size:15px}.teh{color:var(--kot)}button:disabled{opacity:.55}.tam{width:100%}
 button:active,.dg:active{transform:scale(.97)}:focus-visible,.dg:focus-within{outline:3px solid var(--sari);outline-offset:2px}
-label{display:block;font-size:14px;font-weight:700;color:var(--soluk);margin-bottom:12px}
-input,select,textarea{display:block;width:100%;margin-top:4px;font:600 17px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ciz);border-radius:12px;padding:11px 13px;min-height:50px}
-input:focus,textarea:focus{border-color:var(--vurgu);outline:0}
-.dg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;padding:0}.dg{position:relative;overflow:hidden;margin:0;color:inherit}.dg.sar{color:#201900}
-section{max-width:560px;margin:auto;padding:22px 18px}.iki{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.sira{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.so{color:var(--soluk);font-size:14px}
-.msj{border-radius:14px;padding:12px 14px;font-weight:700;margin-bottom:14px;background:var(--kart)}.msj.i{background:var(--iyiz);color:var(--iyi)}.msj.k{background:var(--kotz);color:var(--kot)}
-ul{list-style:none;margin:0;padding:0}.kp{flex:none;width:46px;height:64px;border-radius:4px 8px 8px 4px;object-fit:cover;color:#fff;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif;box-shadow:inset 4px 0 0 #0003}
-.st{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;padding:11px 0;border-bottom:1px solid var(--ciz);cursor:pointer}.st:focus-visible{outline:3px solid var(--sari)}
-.st .g{flex:1;overflow-wrap:anywhere}.st b{display:block;font-weight:800;line-height:1.25}.no{font:700 17px "Baloo 2",sans-serif;background:var(--kart);border-radius:8px;padding:3px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}.no.k{background:var(--kotz);color:var(--kot)}
+label{display:block;font-size:13px;font-weight:700;color:var(--soluk);margin-bottom:9px}
+input,select,textarea{display:block;width:100%;margin-top:2px;font:600 16px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ciz);border-radius:12px;padding:8px 12px;min-height:46px}
+input:focus,textarea:focus,select:focus{border-color:var(--vurgu);outline:0}
+.dg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;padding:0}.dg{position:relative;overflow:hidden;margin:0;color:inherit}
+section{flex:1;min-height:0;width:100%;max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 12px;overflow-y:auto;overscroll-behavior:contain}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.sira{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.so{color:var(--soluk);font-size:14px}
+.msj{border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px;margin-bottom:10px;background:var(--kart)}.msj.i{background:var(--iyiz);color:var(--iyi)}.msj.k{background:var(--kotz);color:var(--kot)}
+ul{list-style:none;margin:0;padding:0}.kp{flex:none;width:42px;height:58px;border-radius:4px 7px 7px 4px;object-fit:cover;color:#fff;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif;box-shadow:inset 4px 0 0 #0003}
+.st{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:8px 0;border-bottom:1px solid var(--ciz);cursor:pointer}.st:focus-visible{outline:3px solid var(--sari)}
+.st .g{flex:1;overflow-wrap:anywhere}.st b{display:block;font-weight:800;line-height:1.25}.no{font:700 16px "Baloo 2",sans-serif;background:var(--kart);border-radius:8px;padding:3px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}.no.k{background:var(--kotz);color:var(--kot)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
 </head>
 <body>
-<section id="s-giris" hidden style="padding-top:36px"><h2 id="gB">Görevli girişi</h2><div id="gM" aria-live="polite"></div><form id="gF"><label id="gAL" hidden>Ad soyad<input id="gA" autocomplete="name" maxlength="60"></label><label>E-posta<input id="gE" type="email" autocomplete="username" required></label><label>Şifre (en az 6 karakter)<input id="gS" type="password" autocomplete="current-password" minlength="6" required></label><button class="ana" id="gG" style="width:100%">Giriş yap</button></form><button id="gD" style="width:100%;margin-top:10px">Yeni hesap oluştur</button></section>
-<section id="s-bekle" hidden style="padding-top:36px"><h2 id="bB"></h2><p id="bM"></p><button class="ana" id="bT" style="width:100%">Tekrar dene</button><button id="bC" style="width:100%;margin-top:10px">Çıkış yap</button></section>
 <style>
-#s-tara{max-width:none;padding:0}.mv{background:var(--mavi);color:#fff;padding:16px 18px 22px}.mv>*{max-width:524px;margin-inline:auto}
-.ust{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.ust h1{font-size:24px;font-weight:800}.ust span{font:700 17px "Baloo 2",sans-serif;background:var(--koyu);border-radius:20px;padding:4px 14px;white-space:nowrap}
-#vz{position:relative;border-radius:26px;overflow:hidden;background:var(--koyu);height:min(50vh,430px);min-height:290px;display:grid;place-items:center}
-#vz video,#vz>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#vz>svg{width:min(62%,230px)}
-#vz .kz{position:absolute;inset:7% 15%;pointer-events:none;border-radius:18px;background:linear-gradient(var(--sari),var(--sari)) 0 0/44px 5px,linear-gradient(var(--sari),var(--sari)) 0 0/5px 44px,linear-gradient(var(--sari),var(--sari)) 100% 0/44px 5px,linear-gradient(var(--sari),var(--sari)) 100% 0/5px 44px,linear-gradient(var(--sari),var(--sari)) 0 100%/44px 5px,linear-gradient(var(--sari),var(--sari)) 0 100%/5px 44px,linear-gradient(var(--sari),var(--sari)) 100% 100%/44px 5px,linear-gradient(var(--sari),var(--sari)) 100% 100%/5px 44px;background-repeat:no-repeat}
-#vz.oku::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--sari);box-shadow:0 0 26px 9px #ffc93188;animation:in 1.5s ease-in-out infinite alternate}@keyframes in{from{top:6%}to{top:92%}}
-#vd{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#0b1130e0;border-radius:20px;padding:7px 16px;font-weight:800;font-size:15px;width:max-content;max-width:92%;text-align:center}
-#tus{display:grid;gap:10px;margin-top:16px}#tus .sar{min-height:62px;font-size:19px;border-radius:18px}#tus .iki{gap:10px}.cam{background:var(--koyu);color:#fff}
-#raf{display:flex;align-items:flex-end;gap:3px;height:92px;border-bottom:9px solid var(--sari);overflow:hidden;padding:0 4px}#raf i{flex:none;border-radius:3px 3px 0 0;position:relative}#raf i::after{content:"";position:absolute;inset:9px 0 auto;height:4px;background:#fff8}#raf .yn{animation:ko .45s cubic-bezier(.3,1.5,.6,1)}@keyframes ko{from{transform:translateY(-90px)}}
+#acl{position:fixed;inset:0;z-index:50;overflow:hidden;color:#fff;perspective:1500px;cursor:pointer}
+#acl .yp{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(circle at 100% 40%,#0a78c4,#005798 62%,#004072);transition:transform .75s cubic-bezier(.6,0,.3,1),filter .75s}#acl .sol{left:0;transform-origin:0 50%}#acl .sag{right:0;transform-origin:100% 50%;background:radial-gradient(circle at 0 40%,#0a78c4,#005798 62%,#004072)}
+#acl .ic{position:absolute;inset:0 0 15vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity .3s,transform .4s}
+#acl .lg{position:relative;width:min(46vw,28vh,230px);aspect-ratio:1;animation:lg .9s cubic-bezier(.2,1.5,.4,1) .15s both}@keyframes lg{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+#acl .lg img{width:100%;height:100%;object-fit:contain;display:block}#acl .lg svg{position:absolute;inset:-11%;width:122%;height:122%;transform:rotate(-90deg);overflow:visible}#acl circle{fill:none;stroke-linecap:round}
+#acl .h1{stroke:var(--sari);stroke-width:2;stroke-dasharray:302;animation:hl 1.7s cubic-bezier(.5,0,.2,1) .4s both}@keyframes hl{from{stroke-dashoffset:302}}
+#acl .h2{stroke:#8fd6f5;stroke-width:1.2;stroke-dasharray:2 9;transform-origin:50px 50px;animation:dn 14s linear infinite}@keyframes dn{to{transform:rotate(360deg)}}
+#acl .pr{position:absolute;inset:0;border-radius:50%;overflow:hidden}#acl .pr::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:38%;background:linear-gradient(90deg,#fff0,#ffffff9c,#fff0);transform:rotate(18deg);animation:pr 1s ease-in-out 1.25s both}@keyframes pr{to{left:130%}}
+#acl .y{overflow:hidden;max-width:92vw}#acl .y>*{display:block;animation:yk .65s cubic-bezier(.2,.8,.2,1) both}@keyframes yk{from{transform:translateY(110%)}}
+#aKu{font:700 clamp(17px,5vw,24px)/1.25 "Baloo 2",sans-serif;margin-top:clamp(28px,5vh,44px);animation-delay:.75s!important}#aAl{font-weight:700;font-size:15px;color:#bfe6f8;animation-delay:.88s!important}
+#aPr{font:800 clamp(33px,10.5vw,54px)/1.08 "Baloo 2",sans-serif;color:var(--sari);padding:10px 0 2px;animation-delay:1.02s!important}#aSl{font-weight:700;font-size:16px;padding-top:4px;animation-delay:1.2s!important}
+#acl .rf{position:absolute;left:0;right:0;bottom:0;height:15vh;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:0 8px 12px;transition:transform .45s ease-in}#acl .rf i{flex:0 1 26px;border-radius:4px 4px 0 0;position:relative;animation:rf .6s cubic-bezier(.2,1.4,.5,1) both}#acl .rf i::after{content:"";position:absolute;left:0;right:0;top:12%;height:5px;background:#0002}@keyframes rf{from{transform:translateY(120%)}}
+#acl .cz{position:absolute;left:0;bottom:0;height:12px;width:100%;background:#00305a}#acl .cz i{display:block;height:100%;background:var(--sari);transform-origin:0 50%;animation:cz linear both}@keyframes cz{from{transform:scaleX(0)}}
+#acl.git .ic{opacity:0;transform:scale(1.12)}#acl.git .rf{transform:translateY(130%)}#acl.git .sol{transform:rotateY(-98deg);filter:brightness(.6)}#acl.git .sag{transform:rotateY(98deg);filter:brightness(.6)}#acl.git .cz{opacity:0}
+</style>
+<div id="acl" role="img" aria-label="Açılış ekranı"><div class="yp sol"></div><div class="yp sag"></div><div class="rf" id="aRf"></div>
+ <div class="ic"><div class="lg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="h1" cx="50" cy="50" r="48"/><circle class="h2" cx="50" cy="50" r="53"/></svg><img class="logo" alt="" src="logo.webp"><div class="pr"></div></div>
+ <div class="y"><span id="aKu">YUNUS EMRE İLKOKULU</span></div><div class="y"><span id="aAl">Esenler</span></div><div class="y"><span id="aPr">Okul Kütüphanesi</span></div><div class="y"><span id="aSl">Oku, keşfet, paylaş</span></div></div><div class="cz"><i id="aCz"></i></div></div>
+
+<style>.kim{display:flex;align-items:center;gap:14px;margin:4vh 0 20px}.kim img{width:84px;height:84px;object-fit:contain}.kim b{display:block;font:800 25px/1.1 "Baloo 2",sans-serif}</style>
+<section id="s-giris" hidden><div class="kim"><img class="logo" alt="" src="logo.webp"><div><b class="prg">Okul Kütüphanesi</b><span class="so kur">Yunus Emre İlkokulu</span></div></div><h2 id="gB">Görevli girişi</h2><div id="gM" aria-live="polite"></div><form id="gF"><label id="gAL" hidden>Ad soyad<input id="gA" autocomplete="name" maxlength="60"></label><label>E-posta<input id="gE" type="email" autocomplete="username" required></label><label>Şifre (en az 6 karakter)<input id="gS" type="password" autocomplete="current-password" minlength="6" required></label><button class="ana tam" id="gG">Giriş yap</button></form><button id="gD" class="tam" style="margin-top:10px">Yeni hesap oluştur</button><button class="tam kis" style="margin-top:10px">Telefona kısayol ekle</button></section>
+<section id="s-bekle" hidden><div class="kim"><img class="logo" alt="" src="logo.webp"><b class="prg">Okul Kütüphanesi</b></div><h2 id="bB"></h2><p id="bM"></p><button class="ana tam" id="bT">Tekrar dene</button><button id="bC" class="tam" style="margin-top:10px">Çıkış yap</button></section>
+<style>
+#s-tara{max-width:none;padding:0;display:flex;flex-direction:column;overflow:hidden}.mv{flex:1;min-height:0;background:var(--mavi);color:#fff;padding:max(10px,env(safe-area-inset-top)) 14px 14px;display:flex;flex-direction:column;gap:10px}.mv>*{width:100%;max-width:532px;margin-inline:auto}
+.ust{display:flex;align-items:center;gap:9px;min-height:44px}.ust img{width:42px;height:42px;object-fit:contain}.ust h1{flex:1;font-size:20px;font-weight:800;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ust span{font:700 15px "Baloo 2",sans-serif;background:var(--koyu);border-radius:20px;padding:4px 11px;white-space:nowrap}.ust button{background:var(--koyu);color:#fff;min-height:42px;width:42px;padding:0;border-radius:50%}.ust svg{width:21px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#vz{position:relative;flex:1;min-height:120px;border-radius:24px;overflow:hidden;background:var(--koyu);display:grid;place-items:center}
+#vz video,#vz>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#vz>svg{width:min(56%,210px);max-height:62%}
+#vz .kz{position:absolute;inset:6% 13%;pointer-events:none;border-radius:18px;background:linear-gradient(var(--sari),var(--sari)) 0 0/44px 5px,linear-gradient(var(--sari),var(--sari)) 0 0/5px 44px,linear-gradient(var(--sari),var(--sari)) 100% 0/44px 5px,linear-gradient(var(--sari),var(--sari)) 100% 0/5px 44px,linear-gradient(var(--sari),var(--sari)) 0 100%/44px 5px,linear-gradient(var(--sari),var(--sari)) 0 100%/5px 44px,linear-gradient(var(--sari),var(--sari)) 100% 100%/44px 5px,linear-gradient(var(--sari),var(--sari)) 100% 100%/5px 44px;background-repeat:no-repeat}
+#vz.oku::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--sari);box-shadow:0 0 26px 9px #ffe01b88;animation:in 1.5s ease-in-out infinite alternate}@keyframes in{from{top:6%}to{top:92%}}
+#vd{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#00213de0;border-radius:20px;padding:6px 15px;font-weight:800;font-size:15px;width:max-content;max-width:92%;text-align:center}
+#vk{position:relative;flex:1;min-height:0;display:flex}#tMsj{position:absolute;left:10px;right:10px;top:10px;z-index:3}#tMsj .msj{margin:0;box-shadow:0 6px 24px #0006}#ilkF{position:absolute;inset:auto 12px 12px;z-index:4;margin:0;background:var(--bg);color:var(--ink);box-shadow:0 8px 30px #0008}
+#tus{display:grid;gap:8px}#tus .sar{min-height:60px;font-size:19px;border-radius:18px}#tus .iki{gap:8px}.cam{background:var(--koyu);color:#fff}
+.alr{width:100%;max-width:560px;margin:auto;padding:8px 14px 6px}#rafY{margin:0 0 5px;display:flex;justify-content:space-between;gap:10px}#raf{display:flex;align-items:flex-end;gap:7px;height:66px;border-bottom:7px solid var(--sari);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 4px}#raf button{all:unset;flex:none;cursor:pointer;line-height:0}#raf .kp{line-height:1}#raf .yn{animation:ko .5s cubic-bezier(.3,1.5,.6,1)}@keyframes ko{from{transform:translateY(-90px)}}
+@media(max-height:600px){#raf{height:48px}#raf .kp{width:31px;height:41px;font-size:15px}#tus .sar{min-height:52px}}
 </style>
 <section id="s-tara" hidden>
- <div class="mv"><div class="ust"><h1>Okul kütüphanesi</h1><span id="say">0 kitap</span></div>
-  <div id="vz"></div>
+ <div class="mv"><div class="ust"><img class="logo" alt="" src="logo.webp"><h1 class="prg">Okul Kütüphanesi</h1><span id="say"></span><button class="kis" aria-label="Telefona kısayol ekle"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 20h14"/></svg></button></div>
+  <div id="vk"><div id="vz"></div><div id="tMsj" aria-live="polite"></div><form id="ilkF" class="msj" hidden><label style="color:inherit">Elinizdeki etiketler hangi numaradan başlıyor?<input id="ilkN" inputmode="numeric" maxlength="6" placeholder="1"></label><button class="ana tam">Başla</button></form></div>
   <div id="tus"><button class="sar" id="oto">Kitabın kapağını tara</button>
   <button class="sar" id="simdi" hidden>Şimdi oku</button>
   <div class="iki" id="tAlt"><label class="dg cam" id="cekL"><span>Fotoğraf çek</span><input type="file" id="cek" accept="image/*" capture="environment"></label><button class="cam" id="kpt" hidden>Kamerayı kapat</button><button class="cam" id="elle">Elle ekle</button></div></div></div>
- <div style="max-width:560px;margin:auto;padding:18px"><div id="tMsj" aria-live="polite"></div><form id="ilkF" class="msj" hidden><label style="color:inherit">Elinizdeki etiketler hangi numaradan başlıyor?<input id="ilkN" inputmode="numeric" maxlength="6" placeholder="1"></label><button class="ana" style="width:100%">Başla</button></form><div id="raf" aria-hidden="true"></div><p class="so" id="rafY" style="margin:8px 0 18px"></p><h3 id="sonB" hidden>Son eklediklerim</h3><ul id="son"></ul></div>
+ <div class="alr"><p class="so" id="rafY"></p><div id="raf" aria-label="Son eklediklerim"></div></div>
 </section>
 
-<section id="s-kitap" hidden><h2>Kitaplar</h2><input id="ara" type="search" placeholder="Kitap, yazar ya da numara ara" aria-label="Kitap ara"><p class="so" id="kSay"></p><ul id="kL"></ul></section>
+<style>#s-kitap{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}#kL{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}.bsl{display:flex;align-items:baseline;justify-content:space-between}</style>
+<section id="s-kitap" hidden><div class="bsl"><h2>Kitaplar</h2><span class="so" id="kSay"></span></div><input id="ara" type="search" placeholder="Kitap, yazar ya da numara ara" aria-label="Kitap ara" style="margin:0 0 4px"><ul id="kL"></ul></section>
 
-<style>.sk{display:grid;grid-template-columns:repeat(3,1fr);background:var(--kart);border-radius:16px;padding:5px;margin-bottom:18px}.sk button{background:none;min-height:46px;padding:6px}.sk [aria-pressed=true]{background:var(--mavi);color:#fff}</style>
+<style>.sk{display:grid;grid-template-columns:repeat(3,1fr);background:var(--kart);border-radius:15px;padding:4px;margin-bottom:12px}.sk button{background:none;min-height:44px;padding:6px}.sk [aria-pressed=true]{background:var(--mavi);color:#fff}</style>
 <section id="s-odunc" hidden><h2>Ödünç</h2><div class="sk" id="sk"><button data-m="ver">Kitap ver</button><button data-m="al">İade al</button><button data-m="liste">Dışarıda</button></div><div id="oM" aria-live="polite"></div><div id="oI"></div></section>
 
-<section id="s-ayar" hidden><h2>Ayarlar</h2><div id="aM" aria-live="polite"></div>
- <h3>Kayıt durumu</h3><p id="aOz"></p><ul id="aKim" style="margin-bottom:12px"></ul><button class="ana" id="excel" style="width:100%;margin-bottom:28px">Excel olarak indir</button>
- <h3>Bu telefonun etiket numarası</h3><label>Sıradaki kitabın numarası<input id="aNo" inputmode="numeric" maxlength="6"></label><p class="so" style="margin:-4px 0 28px">Elinizdeki etiket tomarında sıradaki numara burada yazan numarayla aynı olmalı.</p>
- <h3>Etiket bas</h3><form id="etF" style="margin-bottom:28px"><div class="iki"><label>İlk numara<input name="bas" type="number" min="1" max="999999" required></label><label>Kaç etiket<input name="adet" type="number" min="1" max="2000" value="65" required></label></div><label>Etiket boyu<select name="boy"><option value="65">Küçük, 38 × 21 mm</option><option value="40">Orta, 47 × 27 mm</option><option value="24">Büyük, 63 × 34 mm</option></select></label><label>Üst üste kesilecek sayfa<input name="deste" type="number" min="1" max="50" value="5" required></label><button style="width:100%">Yazdır</button><p class="so">Bilgisayardan basın. Ölçek %100 olsun. Sayfaları üst üste kesince her tomar sıralı çıkar.</p></form>
- <div id="yon"><h3>Görevliler</h3><ul id="aPer" style="margin-bottom:28px"></ul>
- <h3>Öğrenciler</h3><p id="aOg"></p><label>Her satıra okul no, ad soyad, sınıf. Excel'den kopyalayıp yapıştırabilirsiniz.<textarea id="aYap" rows="4" placeholder="101; Ad Soyad; 3-A"></textarea></label><button id="aYuk" style="width:100%;margin-bottom:28px">Öğrencileri ekle</button>
- <h3>Kütüphane kuralları</h3><form id="kuF" style="margin-bottom:28px"><label>Kütüphane adı<input name="okul_adi" maxlength="60" required></label><div class="iki"><label>Hedef kitap sayısı<input name="hedef" type="number" min="1" max="999999" required></label><label>Ödünç süresi (gün)<input name="odunc_gun" type="number" min="1" max="365" required></label></div><label>Bir öğrenci en fazla kaç kitap alabilir?<input name="odunc_limit" type="number" min="1" max="50" required></label><button style="width:100%">Kuralları kaydet</button></form></div>
- <button id="cik" style="width:100%">Çıkış yap</button></section>
+<style>
+#kar{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(92px,124px);gap:10px}#kar button{flex-direction:column;gap:7px;font-size:14px;line-height:1.2;padding:8px 5px;border-radius:18px;position:relative}#kar svg{width:31px;height:31px;fill:none;stroke:var(--vurgu);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#kar em{position:absolute;top:7px;right:7px;background:#D92D1C;color:#fff;font:800 13px/22px "Nunito Sans",sans-serif;min-width:22px;border-radius:11px}
+.pb{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pb h2{margin:0}.pb button{width:44px;min-height:44px;padding:0;font-size:26px;line-height:1}
+.oz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.oz div{background:var(--kart);border-radius:14px;padding:10px 6px;text-align:center;font-size:13px;font-weight:700;color:var(--soluk)}.oz b{display:block;font:800 26px/1.1 "Baloo 2",sans-serif;color:var(--ink)}
+.lgs{display:flex;gap:12px;align-items:center;margin-bottom:9px}.lgs img{width:78px;height:78px;object-fit:contain}.lgs>div{flex:1;display:grid;gap:6px}.lgs .dg{background:var(--kart);color:var(--ink)}
+</style>
+<section id="s-ayar" hidden><div id="pAna"><div class="bsl"><h2>Ayarlar</h2><span class="so" id="aBen"></span></div><div id="kar"></div></div>
+ <div class="pb" id="pBas" hidden><button id="pGeri" aria-label="Ayarlara dön">‹</button><h2 id="pAd"></h2></div><div id="aM" aria-live="polite"></div>
+ <div class="pn" id="p-durum" hidden><div class="oz" id="aOz"></div><p class="so" id="aEk"></p><button class="ana tam" id="excel" style="margin-bottom:8px">Excel olarak indir</button><ul id="aKim"></ul></div>
+ <div class="pn" id="p-no" hidden><label>Bu telefonda sıradaki kitabın numarası<input id="aNo" inputmode="numeric" maxlength="6"></label><p class="so">Elinizdeki etiket tomarında sıradaki numara burada yazanla aynı olmalı.</p></div>
+ <div class="pn" id="p-etiket" hidden><form id="etF"><div class="iki"><label>İlk numara<input name="bas" type="number" min="1" max="999999" required></label><label>Kaç etiket<input name="adet" type="number" min="1" max="2000" value="65" required></label></div><label>Etiket boyu<select name="boy"><option value="65">Küçük, 38 × 21 mm</option><option value="40">Orta, 47 × 27 mm</option><option value="24">Büyük, 63 × 34 mm</option></select></label><label>Üst üste kesilecek sayfa<input name="deste" type="number" min="1" max="50" value="5" required></label><button class="ana tam">Yazdır</button><p class="so" style="margin-top:10px">Bilgisayardan basın. Ölçek %100 olsun. Sayfaları üst üste kesince her tomar sıralı çıkar.</p></form></div>
+ <div class="pn" id="p-gorevli" hidden><ul id="aPer"></ul></div>
+ <div class="pn" id="p-ogrenci" hidden><p id="aOg"></p><label>Her satıra okul no, ad soyad, sınıf. Excel'den kopyalayıp yapıştırabilirsiniz.<textarea id="aYap" rows="7" placeholder="101; Ad Soyad; 3-A"></textarea></label><button id="aYuk" class="ana tam">Öğrencileri ekle</button></div>
+ <div class="pn" id="p-kural" hidden><form id="kuF"><label>Hedef kitap sayısı<input name="hedef" type="number" min="1" max="999999" required></label><label>Ödünç süresi (gün)<input name="odunc_gun" type="number" min="1" max="365" required></label><label>Bir öğrenci en fazla kaç kitap alabilir?<input name="odunc_limit" type="number" min="1" max="50" required></label><button class="ana tam">Kuralları kaydet</button></form></div>
+ <div class="pn" id="p-acilis" hidden><form id="acF"><div class="lgs"><img id="acL" alt="Kurum logosu" src="logo.webp"><div><label class="dg kck"><span>Logoyu değiştir</span><input type="file" id="acD" accept="image/*"></label><button type="button" class="kck" id="acV">İlk logoya dön</button></div></div>
+  <label>Kurum adı<input name="kurum" maxlength="60" required></label><div class="iki"><label>İlçe ya da alt satır<input name="alt" maxlength="60"></label><label>Uygulama adı<input name="program" maxlength="40" required></label></div><label>Slogan<input name="slogan" maxlength="70"></label>
+  <div class="iki"><label>Açılış ekranı<select name="sure"><option value="0">Kapalı</option><option value="3">3 saniye</option><option value="4">4 saniye</option><option value="5">5 saniye</option></select></label><label>Etiketlerdeki yazı<input name="okul_adi" maxlength="60" required></label></div>
+  <div class="iki"><button type="button" id="acO">Önizle</button><button class="ana">Kaydet</button></div></form></div></section>
 
 <style>
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--ciz);display:flex;justify-content:center;z-index:5;padding:6px 8px 10px}nav button{flex:1;max-width:140px;flex-direction:column;gap:2px;background:none;font-size:13px;color:var(--soluk);padding:4px;min-height:56px}nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}nav [aria-current]{color:var(--vurgu)}
-dialog{border:0;margin:auto auto 0;width:min(560px,100vw);max-width:none;max-height:93dvh;border-radius:26px 26px 0 0;padding:20px 18px 22px;background:var(--bg);color:var(--ink)}dialog[open]{animation:yu .28s ease-out}@keyframes yu{from{transform:translateY(60%)}}dialog::backdrop{background:#080c22a8}
-#yF .bas{display:flex;gap:16px;align-items:center;margin-bottom:16px}#yF .bas img,#yF .bas .kp{width:92px;height:128px;border-radius:5px 12px 12px 5px;object-fit:cover;flex:none;font-size:34px}#yF .nm{font:800 46px/1 "Baloo 2",sans-serif;color:var(--vurgu);font-variant-numeric:tabular-nums}
-.adt{display:flex;align-items:center;gap:6px;margin-top:4px}.adt button{width:50px;padding:0;font-size:24px}.adt output{flex:1;text-align:center;font:800 24px "Baloo 2",sans-serif;color:var(--ink)}
-.alt{position:sticky;bottom:-22px;margin:0 -18px -22px;padding:12px 18px 18px;background:var(--bg);display:grid;gap:8px}.alt .ana{min-height:60px;font-size:19px;border-radius:18px}
+nav{flex:none;width:100%;background:var(--bg);border-top:1px solid var(--ciz);display:flex;justify-content:center;padding:4px 8px max(6px,env(safe-area-inset-bottom))}nav button{flex:1;max-width:140px;flex-direction:column;gap:1px;background:none;font-size:13px;color:var(--soluk);padding:3px;min-height:52px}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}nav [aria-current]{color:var(--vurgu)}
+dialog{border:0;margin:auto auto 0;width:min(560px,100vw);max-width:none;max-height:96dvh;border-radius:24px 24px 0 0;padding:16px 16px max(14px,env(safe-area-inset-bottom));background:var(--bg);color:var(--ink)}dialog[open]{animation:yu .28s ease-out}@keyframes yu{from{transform:translateY(60%)}}dialog::backdrop{background:#001a30b0}
+#yF .bas{display:flex;gap:13px;align-items:center;margin-bottom:10px}#yF .bas img,#yF .bas .kp{width:66px;height:92px;border-radius:5px 10px 10px 5px;object-fit:cover;flex:none;font-size:30px}#yF .bas>div:nth-child(2){flex:1}#yF .nm{font:800 40px/1 "Baloo 2",sans-serif;color:var(--vurgu);font-variant-numeric:tabular-nums}#yTek{max-width:104px;font-size:14px;line-height:1.15}
+.adt{display:flex;align-items:center;gap:4px;margin-top:2px}.adt button{width:46px;min-height:46px;padding:0;font-size:23px}.adt output{flex:1;text-align:center;font:800 23px "Baloo 2",sans-serif;color:var(--ink)}
+.alt{display:grid;gap:8px;margin-top:3px}.alt .ana{min-height:56px;font-size:19px;border-radius:16px}
+@media(max-height:640px){#yF .bas img,#yF .bas .kp{width:50px;height:68px}#yF .nm{font-size:32px}label{margin-bottom:6px}input,select,.adt button{min-height:44px}}
 </style>
 <nav hidden aria-label="Bölümler"><button data-s="tara"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8h8v8H8z"/></svg>Tara</button><button data-s="kitap"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.500 5l3.500-.8 2 15-3.500.8z"/></svg>Kitaplar</button><button data-s="odunc"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>Ödünç</button><button data-s="ayar"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Ayarlar</button></nav>
-<div id="baski"></div><style>#baski{display:none}@media print{@page{size:A4 portrait;margin:0}body{background:#fff;padding:0}body>*:not(#baski){display:none!important}#baski{display:block}.sayfa{width:210mm;height:296.5mm;position:relative;break-after:page;overflow:hidden}.sayfa:last-child{break-after:auto}.izg{position:absolute;display:grid;border-top:.2mm solid #999;border-left:.2mm solid #999}.hc{border-right:.2mm solid #999;border-bottom:.2mm solid #999;display:flex;align-items:center;gap:1.5mm;padding:1.6mm;overflow:hidden;color:#000}.hc svg{height:100%;aspect-ratio:1;flex:none}.hc b{display:block;font:700 1em/1 Arial,sans-serif}.hc span{display:block;font:700 1.75mm/1.15 Arial,sans-serif;margin-top:.8mm;overflow-wrap:anywhere}}</style>
-<dialog id="yF" aria-label="Kitabı kaydet"><form id="yFrm" autocomplete="off"><div class="bas"><div id="yK"></div><div><div class="so">Etiket numarası</div><div class="nm" id="yN"></div><div class="so" id="yD"></div></div></div><div id="yM" aria-live="polite"></div>
+<div id="baski"></div><style>#baski{display:none}@media print{@page{size:A4 portrait;margin:0}html,body{height:auto}body{background:#fff;display:block;overflow:visible}body>*:not(#baski){display:none!important}#baski{display:block}.sayfa{width:210mm;height:296.5mm;position:relative;break-after:page;overflow:hidden}.sayfa:last-child{break-after:auto}.izg{position:absolute;display:grid;border-top:.2mm solid #999;border-left:.2mm solid #999}.hc{border-right:.2mm solid #999;border-bottom:.2mm solid #999;display:flex;align-items:center;gap:1.5mm;padding:1.6mm;overflow:hidden;color:#000}.hc svg{height:100%;aspect-ratio:1;flex:none}.hc b{display:block;font:700 1em/1 Arial,sans-serif}.hc span{display:block;font:700 1.75mm/1.15 Arial,sans-serif;margin-top:.8mm;overflow-wrap:anywhere}}</style>
+<dialog id="yF" aria-label="Kitabı kaydet"><form id="yFrm" autocomplete="off"><div class="bas"><div id="yK"></div><div><div class="so">Etiket numarası</div><div class="nm" id="yN"></div><div class="so" id="yD"></div></div><button type="button" class="kck" id="yTek" hidden>Daha dikkatli oku</button></div><div id="yM" aria-live="polite"></div>
  <label>Kitabın adı<input id="y-ad" maxlength="200" enterkeyhint="done"></label><label>Yazar<input id="y-yazar" maxlength="120" enterkeyhint="done"></label>
- <div class="iki"><label>Yayınevi<input id="y-yay" maxlength="120" enterkeyhint="done"></label><label>Tür<input id="y-tur" maxlength="60" list="turler" enterkeyhint="done"></label><label>Raf<input id="y-raf" maxlength="30" placeholder="A1" enterkeyhint="done"></label><label>Bu kitaptan kaç tane?<span class="adt"><button type="button" id="az" aria-label="Azalt">−</button><output id="yA">1</output><button type="button" id="cok" aria-label="Artır">+</button></span></label></div>
- <div class="sira" style="margin-bottom:10px"><button type="button" class="kck" id="yTek" hidden>Daha dikkatli oku</button></div>
- <div class="alt"><button class="ana" id="yKay">Kaydet</button><div class="iki" id="yAlt" style="gap:8px"><button type="button" class="kck" id="ySade">Kaydet, sıradakini tara</button><button type="button" class="kck" id="yVaz">Vazgeç</button></div></div></form></dialog>
+ <div class="iki"><label>Yayınevi<input id="y-yay" maxlength="120" enterkeyhint="done"></label><label>Tür<input id="y-tur" maxlength="60" list="turler" enterkeyhint="done"></label><label>Raf<input id="y-raf" maxlength="30" placeholder="A1" enterkeyhint="done"></label><label>Kaç tane var?<span class="adt"><button type="button" id="az" aria-label="Azalt">−</button><output id="yA">1</output><button type="button" id="cok" aria-label="Artır">+</button></span></label></div>
+ <div class="alt"><button class="ana" id="yKay">Kaydet</button><div class="iki" id="yAlt" style="gap:8px"><button type="button" class="kck" id="ySade">Kaydet, sıradaki</button><button type="button" class="kck" id="yVaz">Vazgeç</button></div></div></form></dialog>
+<dialog id="dS" aria-label="Kısayol ekle"><h2>Telefona kısayol ekle</h2><div id="dSi"></div><button class="ana tam" id="dSk" style="margin-top:6px">Tamam</button></dialog>
 <dialog id="dK" aria-label="Kitap bilgisi"></dialog>
 <datalist id="turler"><option>Hikâye<option>Roman<option>Masal<option>Şiir<option>Bilgi<option>Biyografi<option>Değerler eğitimi<option>Çizgi roman<option>Sözlük<option>Dergi<option>Yabancı dil<option>Etkinlik</datalist>
 
@@ -90,7 +126,28 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const sade=s=>String(s??'').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr').replace(/[âîû]/g,c=>({â:'a',î:'i',û:'u'}[c]));
 const no4=n=>String(n).padStart(4,'0'),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const bugun=()=>iso(new Date()),tarih=s=>s?s.slice(0,10).split('-').reverse().join('.'):'',gec=s=>Math.round((Date.parse(bugun())-Date.parse(s))/864e5);
-const msj=(i,t,k='')=>{$(i).innerHTML=t?`<div class="msj ${k}">${t}</div>`:''};
+const enUst=()=>document.querySelectorAll('section').forEach(s=>s.scrollTop=0);
+let tZ=0;const msj=(i,t,k='')=>{if(i==='tMsj'){clearTimeout(tZ);if(k==='i')tZ=setTimeout(()=>$('tMsj').innerHTML='',4500)}msj0(i,t,k)};
+const msj0=(i,t,k='')=>{$(i).innerHTML=t?`<div class="msj ${k}">${t}</div>`:''};
+// ---- açılış ekranı ----
+let AC={kurum:'YUNUS EMRE İLKOKULU',alt:'Esenler',program:'Okul Kütüphanesi',slogan:'Oku, keşfet, paylaş',sure:4,logo:null};try{AC={...AC,...JSON.parse(localStorage.getItem('ktp-acilis')||'{}')}}catch{}
+const acEl=$('acl');
+const LG=l=>/^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(l||'')?l:'logo.webp';
+function acUygula(a){for(const[i,x]of[['aKu','kurum'],['aAl','alt'],['aPr','program'],['aSl','slogan']]){acEl.querySelector('#'+i).textContent=a[x];if($(i))$(i).textContent=a[x]}acEl.querySelector('.logo').src=LG(a.logo);document.querySelectorAll('.prg').forEach(e=>e.textContent=a.program);document.querySelectorAll('.kur').forEach(e=>e.textContent=a.kurum);document.querySelectorAll('.logo').forEach(e=>{if(e.getAttribute('src')!==LG(a.logo))e.src=LG(a.logo)});document.title=a.program}
+function acSakla(a){AC=a;try{localStorage.setItem('ktp-acilis',JSON.stringify(a))}catch{}acUygula(a)}
+$('aRf').innerHTML=Array.from({length:22},(_,i)=>`<i style="height:${48+(i*37)%50}%;background:${['#FFE01B','#8fd6f5','#fff','#ff7a59','#3ecf9a','#0a8be0'][(i*5+(i>>2))%6]};animation-delay:${.2+Math.abs(i-10.5)*.05}s"></i>`).join('');
+
+// Uygulama arkada hazırlanır; süre dolunca iki kapak kitap gibi açılır.
+function acilis(a,son,hazir){acUygula(a);const e=acEl.cloneNode(true);document.querySelectorAll('#acl').forEach(x=>x.remove());if(!a.sure){son?.();return}document.body.append(e);e.querySelector('#aCz').style.animationDuration=a.sure-.75+'s';let bitti=false;
+ const bit=()=>{if(bitti)return;bitti=true;e.classList.add('git');setTimeout(()=>{e.remove();son?.()},780)};e.onclick=bit;Promise.all([new Promise(r=>setTimeout(r,(a.sure-.75)*1000)),Promise.race([hazir,new Promise(r=>setTimeout(r,7000))])]).then(bit)}
+acUygula(AC);
+// ---- kısayol ----
+let kur=null;const kuruluMu=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const kisG=()=>document.querySelectorAll('.kis').forEach(b=>b.hidden=kuruluMu());kisG();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();kur=e});addEventListener('appinstalled',()=>{kur=null;document.querySelectorAll('.kis').forEach(b=>b.hidden=true)});
+async function kisayol(){if(kur){const k=kur;kur=null;k.prompt();await k.userChoice;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+ $('dSi').innerHTML=kuruluMu()?'<p>Uygulama zaten kısayoldan açık.</p>':ios?'<p>1. Bu sayfayı <b>Safari</b>’de açın.</p><p>2. Alttaki <b>Paylaş</b> simgesine dokunun.</p><p>3. <b>Ana Ekrana Ekle</b>’yi seçip <b>Ekle</b>’ye dokunun.</p>':'<p>1. Chrome’da sağ üstteki <b>⋮</b> menüsüne dokunun.</p><p>2. <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>’yi seçin.</p><p>3. <b>Yükle</b>’ye dokunun. Simge ana ekranınıza gelir.</p>';$('dS').showModal()}
+document.querySelectorAll('.kis').forEach(b=>b.onclick=kisayol);$('dSk').onclick=()=>$('dS').close();
 // ---- bulut ----
 // Bu iki bilgi gizli değildir; veriler Supabase'deki erişim kurallarıyla korunur.
 const SB_URL='https://tnzjdrhfoxiuugappvny.supabase.co',SB_KEY='sb_publishable_BAtNHDHnbDDhppC6Uf3sKA_RigXcjnF';
@@ -130,7 +187,7 @@ function vizor(){const v=$('vz');v.classList.toggle('oku',!!mesgul);v.innerHTML=
  $('tAlt').hidden=!!mesgul;$('oto').hidden=!!akis||!!mesgul;$('simdi').hidden=!akis&&!mesgul;$('simdi').textContent=mesgul?'Durdur':'Şimdi oku';$('cekL').hidden=!!akis;$('kpt').hidden=!akis}
 function kapat(){tur++;akis?.getTracks().forEach(t=>t.stop());akis=null;vid.srcObject=null}
 $('oto').onclick=()=>otoAc();$('kpt').onclick=()=>{kapat();vizor()};
-async function otoAc(sessiz){if(akis||aciliyor)return;aciliyor=true;if(!sessiz){msj('tMsj','');scrollTo({top:0})}
+async function otoAc(sessiz){if(akis||aciliyor)return;aciliyor=true;if(!sessiz){msj('tMsj','');enUst()}
  try{if(!navigator.mediaDevices?.getUserMedia)throw 0;const b=++tur,a=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});if(b!==tur||bolum!=='tara'){a.getTracks().forEach(t=>t.stop());return}
   akis=a;vid.srcObject=a;if(!sessiz)islenen=null;onceki=islenen;sabit=0;oynadi=!islenen;vizor();izle(b)}
  catch(e){if(!sessiz)msj('tMsj',e?.name==='NotAllowedError'?'Kamera izni verilmemiş. Adres çubuğundaki kilit simgesinden kameraya izin verin.':'Kamera açılamadı. “Fotoğraf çek” düğmesini kullanabilirsiniz.','k');vizor()}finally{aciliyor=false}}
@@ -177,11 +234,11 @@ let kayitta=false;async function kaydet(){if(kayitta)return false;const ad=al('a
  finally{kayitta=false;B.forEach(b=>b.disabled=false);$('yKay').textContent=m}}
 $('yFrm').onsubmit=e=>{e.preventDefault();kaydet()};
 // Kamera yalnızca istenince yeniden açılır.
-$('ySade').onclick=async()=>{const c=canli;if(await kaydet()){if(c){scrollTo({top:0});otoAc(true)}else $('cek').click()}};
+$('ySade').onclick=async()=>{const c=canli;if(await kaydet()){if(c){enUst();otoAc(true)}else $('cek').click()}};
 $('ilkF').onsubmit=e=>{e.preventDefault();sira=+$('ilkN').value.replace(/\D/g,'')||1;YR.koy('sira',sira);taraCiz()};
-function taraCiz(yeni=0){const n=D.kopyalar.length,l=[...D.kopyalar].sort((a,b)=>b.z-a.z||b.no-a.no);$('ilkF').hidden=!!sira;$('say').textContent=`${n.toLocaleString('tr')} / ${(D.ayar.hedef||4000).toLocaleString('tr')}`;document.querySelector('.ust h1').textContent=D.ayar.okul_adi||'Okul kütüphanesi';
- $('raf').innerHTML=l.slice(0,40).map((c,i)=>{const h=hs(ktp(c.kitap).ad+c.kitap);return`<i class="${i<yeni?'yn':''}" style="width:${13+h%11}px;height:${50+(h>>4)%32}px;background:${RENK[h%8]}"></i>`}).join('');
- $('rafY').textContent=n?`${n.toLocaleString('tr')} kitap rafta yerini aldı. Sıradaki numara ${no4(bosNolar(1)[0])}.`:'Kaydettiğiniz her kitap bu rafa dizilir.';$('sonB').hidden=!n;$('son').innerHTML=l.filter(c=>c.kim===BEN.id).slice(0,5).map(c=>satir(ktp(c.kitap),`<span class="no">${no4(c.no)}</span>`)).join('');resimler()}
+function taraCiz(yeni=0){const n=D.kopyalar.length,l=[...D.kopyalar].sort((a,b)=>b.z-a.z||b.no-a.no);$('ilkF').hidden=!!sira;$('say').textContent=`${n.toLocaleString('tr')} / ${(D.ayar.hedef||4000).toLocaleString('tr')}`;
+ const b=l.filter(c=>c.kim===BEN.id).slice(0,14);$('rafY').innerHTML=n?`<span>Son eklediklerim</span><b>Sıradaki ${no4(bosNolar(1)[0])}</b>`:'Kaydettiğiniz kitaplar bu rafa dizilir.';
+ $('raf').innerHTML=b.map((c,i)=>`<button class="${i<yeni?'yn':''}" data-k="${c.kitap}" aria-label="${esc(ktp(c.kitap)?.ad)}">${kapak(ktp(c.kitap))}</button>`).join('');if(yeni)$('raf').scrollLeft=0;resimler()}
 const satir=(k,s)=>`<li><button class="st" data-k="${k.id}">${kapak(k)}<span class="g"><b>${esc(k.ad)}</b><span class="so">${esc(k.yazar)||'Yazar eksik'}</span></span>${s}</button></li>`;
 
 // ---- kitaplar ----
@@ -215,16 +272,28 @@ $('sk').onclick=e=>{const m=e.target.dataset.m;if(m){mod=m;msj('oM','');oduncCiz
 
 // ---- ayarlar ----
 function ayarCiz(){const n=D.kopyalar.length,e=D.kitaplar.filter(k=>!k.yazar).length,y=BEN.rol==='yonetici',m=new Map,b=bugun();for(const c of D.kopyalar){const a=m.get(c.kim)||[0,0];a[0]++;if(c.tarih===b)a[1]++;m.set(c.kim,a)}
- $('aOz').textContent=`${n.toLocaleString('tr')} kitap kayıtlı, hedefe ${Math.max(0,D.ayar.hedef-n).toLocaleString('tr')} kaldı. ${D.odunc.length} kitap ödünçte${e?`, ${e} kitabın yazarı eksik`:''}.`;
+ $('aOz').innerHTML=[[n,'kayıtlı'],[Math.max(0,D.ayar.hedef-n),'hedefe kalan'],[D.odunc.length,'ödünçte']].map(x=>`<div><b>${x[0].toLocaleString('tr')}</b>${x[1]}</div>`).join('');$('aEk').textContent=e?`${e} kitabın yazarı eksik.`:'';$('aBen').textContent=BEN.ad;
  $('aKim').innerHTML=[...m].sort((a,c)=>c[1][0]-a[1][0]).map(([i,a])=>`<li class="st" style="cursor:auto"><span class="g"><b>${esc(kisi(i))}</b><span class="so">Bugün ${a[1]}</span></span><span class="no">${a[0]}</span></li>`).join('');
- $('aNo').value=bosNolar(1)[0];$('excel').disabled=!n;if(!$('etF').bas.value)$('etF').bas.value=1;$('yon').hidden=!y;if(!y)return;
+ $('aNo').value=bosNolar(1)[0];$('excel').disabled=!n;if(!$('etF').bas.value)$('etF').bas.value=1;karCiz();if(!y)return;
  $('aPer').innerHTML=D.personel.map(p=>`<li class="st" style="cursor:auto;flex-wrap:wrap"><span class="g"><b>${esc(p.ad)}</b><span class="so">${p.rol==='yonetici'?'Yönetici':p.aktif?'Görevli':'Onay bekliyor'}</span></span>${p.id===BEN.id?'<span class="no">Siz</span>':`${p.aktif?`<button class="kck" data-rol="${p.id}">${p.rol==='yonetici'?'Görevli yap':'Yönetici yap'}</button>`:''}<button class="kck ${p.aktif?'teh':'ana'}" data-akt="${p.id}">${p.aktif?'Kapat':'Onayla'}</button>`}</li>`).join('');
- const o=D.ogrenciler.filter(x=>x.aktif).length;$('aOg').textContent=o?`${o} öğrenci kayıtlı.`:'Henüz öğrenci yok.';for(const x of['okul_adi','hedef','odunc_gun','odunc_limit'])$('kuF')[x].value=D.ayar[x]}
-const aIs=async(f,t)=>{try{const r=await f();await taze();ayarCiz();msj('aM',typeof t==='function'?t(r):t,'i')}catch(e){msj('aM',esc(trH(e)),'k')}scrollTo(0,0)};
+ const o=D.ogrenciler.filter(x=>x.aktif).length;$('aOg').textContent=o?`${o} öğrenci kayıtlı.`:'Henüz öğrenci yok.';for(const x of['hedef','odunc_gun','odunc_limit'])$('kuF')[x].value=D.ayar[x]}
+// ---- ayar kartları ----
+const PN=[['durum','Kayıt durumu','M4 20V10M10 20V4M16 20v-7M21 20H3'],['no','Etiket numaram','M4 12V5a1 1 0 0 1 1-1h7l8 8-8 8zM8.500 8.500h.01'],['etiket','Etiket bas','M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z'],['ogrenci','Öğrenciler','M12 4 2 9l10 5 10-5zM6 11.500V17c3 3 9 3 12 0v-5.500',1],['gorevli','Görevliler','M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20c0-8 13-8 13 0M16 4.500a3.500 3.500 0 0 1 0 6.500M18.500 14c2 1 3 3 3 6',1],['kural','Kurallar','M9 6h11M9 12h11M9 18h11M4 6l1 1 1.500-2M4 12l1 1 1.500-2M4 18l1 1 1.500-2',1],['acilis','Kurum ve açılış','M4 21V9l8-5 8 5v12M2 21h20M9.500 21v-6h5v6M12 9.500h.01',1],['kisayol','Kısayol ekle','M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M12 8v7M9 12.500 12 15.500l3-3'],['cikis','Çıkış yap','M14 4H5v16h9M10 12h11M17.500 8.500 21 12l-3.500 3.500']];
+let pn='';function karCiz(){const y=BEN.rol==='yonetici',b=D.personel.filter(p=>!p.aktif).length;$('kar').innerHTML=PN.filter(p=>y||!p[3]).map(p=>`<button data-p="${p[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p[2]}"/></svg>${p[1]}${p[0]==='gorevli'&&b?`<em>${b}</em>`:''}</button>`).join('')}
+function panel(p){pn=p;$('pAna').hidden=!!p;$('pBas').hidden=!p;document.querySelectorAll('.pn').forEach(e=>e.hidden=e.id!=='p-'+p);if(p)$('pAd').textContent=PN.find(x=>x[0]===p)[1];msj('aM','');if(p==='acilis')acDoldur();enUst()}
+$('kar').onclick=e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(p==='kisayol')kisayol();else if(p==='cikis')cikis();else if(p)panel(p)};$('pGeri').onclick=()=>panel('');
+// ---- kurum bilgileri ve açılış ----
+let yLogo;function acDoldur(){yLogo=AC.logo;$('acL').src=yLogo||'logo.webp';for(const x of['kurum','alt','program','slogan','sure'])$('acF')[x].value=AC[x];$('acF').okul_adi.value=D.ayar.okul_adi}
+$('acD').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const w=i.naturalWidth||360,h=i.naturalHeight||360,k=Math.min(1,360/Math.max(w,h)),c=document.createElement('canvas');c.width=w*k;c.height=h*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);yLogo=c.toDataURL('image/webp',.88);$('acL').src=yLogo;msj('aM','Logo hazır. Kalıcı olması için Kaydet’e basın.')}catch{msj('aM','Bu resim açılamadı. PNG ya da JPG seçin.','k')}finally{URL.revokeObjectURL(u)}};
+$('acV').onclick=()=>{yLogo=null;$('acL').src='logo.webp'};
+const acOku=()=>{const g=Object.fromEntries([...new FormData($('acF'))].filter(x=>typeof x[1]==='string').map(([a,b])=>[a,b.trim()]));const o=g.okul_adi;delete g.okul_adi;return[{...g,sure:+g.sure,logo:yLogo},o]};
+$('acO').onclick=()=>{const a=acOku()[0];acilis({...a,sure:a.sure||3},()=>acUygula(AC))};
+$('acF').onsubmit=e=>{e.preventDefault();const[a,o]=acOku();aIs(async()=>{try{await guncelle('acilis','id',1,a)}catch(x){throw/schema cache|does not exist|PGRST20|42P01/i.test((x.message||'')+x.code)?new Error('Bu bölüm için Supabase’de guncelleme.sql dosyası çalıştırılmalı.'):x}await guncelle('ayar','id',1,{okul_adi:o});acSakla({...AC,...a})},'Bilgiler kaydedildi. Diğer telefonlarda bir sonraki açılışta görünür.')};
+const aIs=async(f,t)=>{try{const r=await f();await taze();ayarCiz();msj('aM',typeof t==='function'?t(r):t,'i')}catch(e){msj('aM',esc(trH(e)),'k')}enUst()};
 $('aPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=D.personel.find(x=>x.id===(b.dataset.akt||b.dataset.rol));aIs(()=>guncelle('personel','id',p.id,b.dataset.akt?{aktif:!p.aktif}:{rol:p.rol==='yonetici'?'gorevli':'yonetici'}),b.dataset.akt?(p.aktif?'Erişim kapatıldı.':`${esc(p.ad)} onaylandı.`):'Yetki değişti.')};
 $('kuF').onsubmit=e=>{e.preventDefault();const g=Object.fromEntries(new FormData(e.target));for(const x of['hedef','odunc_gun','odunc_limit'])g[x]=+g[x];aIs(()=>guncelle('ayar','id',1,g),'Kurallar kaydedildi.')};
-$('aNo').onchange=e=>{const n=+e.target.value.replace(/\D/g,'');if(n>0){sira=n;YR.koy('sira',n);const g=bosNolar(1)[0];msj('aM',g===n?`Sıradaki numara ${no4(g)}.`:`${no4(n)} dolu, sıradaki boş numara ${no4(g)}.`,'i');scrollTo(0,0)}ayarCiz()};
-$('aYuk').onclick=()=>{const l=[],h=[];$('aYap').value.split(/\r?\n/).forEach((s,i)=>{if(!s.trim())return;const p=s.split(/\t|;|,/).map(x=>x.trim());if(/^\d{1,9}$/.test(p[0])&&+p[0]>0&&p[1])l.push({no:+p[0],ad:p[1],sinif:p[2]||''});else if(i)h.push(i+1)});if(!l.length||h.length){msj('aM',h.length?`Şu satırlar okunamadı: ${h.slice(0,8).join(', ')}.`:'Eklenecek öğrenci bulunamadı.','k');scrollTo(0,0)}else aIs(()=>rpc('ogrenci_yukle',{p_liste:l}),n=>{$('aYap').value='';return`${n} öğrenci eklendi.`})};
+$('aNo').onchange=e=>{const n=+e.target.value.replace(/\D/g,'');if(n>0){sira=n;YR.koy('sira',n);const g=bosNolar(1)[0];msj('aM',g===n?`Sıradaki numara ${no4(g)}.`:`${no4(n)} dolu, sıradaki boş numara ${no4(g)}.`,'i');enUst()}ayarCiz()};
+$('aYuk').onclick=()=>{const l=[],h=[];$('aYap').value.split(/\r?\n/).forEach((s,i)=>{if(!s.trim())return;const p=s.split(/\t|;|,/).map(x=>x.trim());if(/^\d{1,9}$/.test(p[0])&&+p[0]>0&&p[1])l.push({no:+p[0],ad:p[1],sinif:p[2]||''});else if(i)h.push(i+1)});if(!l.length||h.length){msj('aM',h.length?`Şu satırlar okunamadı: ${h.slice(0,8).join(', ')}.`:'Eklenecek öğrenci bulunamadı.','k');enUst()}else aIs(()=>rpc('ogrenci_yukle',{p_liste:l}),n=>{$('aYap').value='';return`${n} öğrenci eklendi.`})};
 // Etiketler: sayfalar üst üste kesilince her tomar sıralı çıksın diye numaralar sayfalar arasında ilerler.
 const BOY={65:[5,13,38,21,6.4],40:[4,10,47.5,27.5,8],24:[3,8,63,34,11]};
 function sayfala(l,ad,deste){const c=[];for(let i=0;i<l.length;i+=ad*deste){const p=l.slice(i,i+ad*deste),n=Math.ceil(p.length/ad);for(let s=0;s<n;s++)c.push(Array.from({length:ad},(_,k)=>p[k*n+s]??null))}return c}
@@ -232,22 +301,25 @@ function kareKod(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getMod
 $('etF').onsubmit=e=>{e.preventDefault();const g=Object.fromEntries([...new FormData(e.target)].map(([a,b])=>[a,+b])),[s,r,w,y,f]=BOY[g.boy];$('baski').innerHTML=sayfala(Array.from({length:g.adet},(_,i)=>g.bas+i),g.boy,g.deste).map(l=>`<div class="sayfa"><div class="izg" style="left:${(210-s*w)/2}mm;top:${(296.5-r*y)/2}mm;grid-template-columns:repeat(${s},${w}mm);grid-template-rows:repeat(${r},${y}mm)">${l.map(n=>n==null?'<div class="hc"></div>':`<div class="hc">${kareKod('KTP-'+n)}<div><b style="font-size:${f*(n>9999?.75:1)}mm">${no4(n)}</b><span>${esc(D.ayar.okul_adi)}</span></div></div>`).join('')}</div></div>`).join('');$('etF').bas.value=g.bas+g.adet;print()};
 $('excel').onclick=async()=>{const b=$('excel');b.disabled=true;try{if(!window.XLSX)await new Promise((t,h)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=t;s.onerror=()=>{s.remove();h(new Error('Failed to fetch'))};document.head.append(s)});
  const w=XLSX.utils.book_new(),s=XLSX.utils.aoa_to_sheet([['No','Kitap adı','Yazar','Yayınevi','Tür','Raf','Durum','Tarih','Ekleyen'],...[...D.kopyalar].sort((a,c)=>a.no-c.no).map(c=>{const k=ktp(c.kitap);return[c.no,k.ad,k.yazar,k.yayinevi,k.tur,c.raf,dis(c.no)?'Ödünçte':c.durum==='kayip'?'Kayıp':'Rafta',tarih(c.tarih),kisi(c.kim)]})]);s['!cols']=[7,42,26,24,16,8,10,12,20].map(x=>({wch:x}));XLSX.utils.book_append_sheet(w,s,'Kitaplar');
- XLSX.writeFile(w,`kutuphane-${bugun()}.xlsx`);msj('aM','Excel dosyası indirildi.','i')}catch(e){msj('aM',esc(trH(e)),'k')}finally{b.disabled=false;scrollTo(0,0)}};
+ XLSX.writeFile(w,`kutuphane-${bugun()}.xlsx`);msj('aM','Excel dosyası indirildi.','i')}catch(e){msj('aM',esc(trH(e)),'k')}finally{b.disabled=false;enUst()}};
 
 // ---- gezinme ----
 let bolum='';const yenile=()=>({tara:taraCiz,kitap:kitapCiz,odunc:oduncCiz,ayar:ayarCiz})[bolum]?.();
 const goster=s=>{for(const x of['giris','bekle','tara','kitap','odunc','ayar'])$('s-'+x).hidden=x!==s};
-function git(s){bolum=s;goster(s);document.querySelectorAll('nav button').forEach(b=>b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(s!=='tara'){kapat();mesgul?.abort()}vizor();yenile();scrollTo(0,0);taze().then(()=>{if(bolum===s&&s!=='odunc'&&!(s==='ayar'&&$('s-ayar').contains(document.activeElement)))yenile()}).catch(()=>{})}
+function git(s){bolum=s;if(s==='ayar')panel('');goster(s);document.querySelectorAll('nav button').forEach(b=>b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(s!=='tara'){kapat();mesgul?.abort()}vizor();yenile();enUst();taze().then(()=>{if(bolum===s&&s!=='odunc'&&!(s==='ayar'&&$('s-ayar').contains(document.activeElement)))yenile()}).catch(()=>{})}
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-s]');if(b)git(b.dataset.s)};
 document.addEventListener('visibilitychange',()=>{if(bolum!=='tara')return;if(document.hidden){if(akis){kapat();vizor()}}});
 const bekle=(b,m,c)=>{goster('bekle');$('bB').textContent=b;$('bM').textContent=m;$('bC').hidden=!c};
 let yeni=false;$('gD').onclick=()=>{yeni=!yeni;$('gAL').hidden=!yeni;$('gA').required=yeni;$('gB').textContent=yeni?'Yeni görevli hesabı':'Görevli girişi';$('gG').textContent=yeni?'Hesap oluştur':'Giriş yap';$('gD').textContent=yeni?'Hesabım var':'Yeni hesap oluştur';msj('gM','')};
 $('gF').onsubmit=async e=>{e.preventDefault();$('gG').disabled=true;msj('gM','');try{const k={email:$('gE').value.trim(),password:$('gS').value};if(yeni){const{data,error}=await sb.auth.signUp({...k,options:{data:{ad:$('gA').value.trim()}}});if(error)throw error;if(!data.session)throw new Error('not confirmed')}else{const{error}=await sb.auth.signInWithPassword(k);if(error)throw error}e.target.reset();await basla()}catch(x){msj('gM',esc(trH(x)),'k')}finally{$('gG').disabled=false}};
-const cikis=async()=>{await sb?.auth.signOut();location.reload()};$('cik').onclick=$('bC').onclick=cikis;$('bT').onclick=()=>basla();
-async function basla(){try{if(!sb)sb=supabase.createClient(SB_URL,SB_KEY);
+const cikis=async()=>{await sb?.auth.signOut();location.reload()};$('bC').onclick=cikis;$('bT').onclick=()=>basla();
+async function basla(){try{if(!sb){sb=supabase.createClient(SB_URL,SB_KEY);sb.from('acilis').select('*').eq('id',1).maybeSingle().then(({data})=>data&&acSakla(data))}
  const{data:{session:o}}=await sb.auth.getSession();if(!o)return goster('giris');const{data:p,error}=await sb.from('personel').select('*').eq('id',o.user.id).maybeSingle();if(error)throw error;BEN=p;if(!p?.aktif)return bekle('Hesabınız onay bekliyor','Kütüphane yöneticisi Ayarlar bölümünden hesabınızı onayladığında kayda başlayabilirsiniz.',true);
  await esitle();document.querySelector('nav').hidden=false;git('tara')}catch(e){bekle('Açılamadı',trH(e),true)}}
-basla();
+// Geri tuşu uygulamadan çıkmadan önce açık bölümü kapatır.
+history.pushState(1,'');addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');if(d)d.close();else if(bolum==='ayar'&&pn)panel('');else if(bolum&&bolum!=='tara')git('tara');else{history.back();return}history.pushState(1,'')});
+addEventListener('DOMContentLoaded',()=>acilis(AC,null,basla()));
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
