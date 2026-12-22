@@ -1,1 +1,1 @@
-{"functions":{"api/kapak.js":{"maxDuration":60}}}
+{"functions":{"api/kapak.js":{"maxDuration":60}},"crons":[{"path":"/api/uyanik","schedule":"15 6 * * *"}]}
