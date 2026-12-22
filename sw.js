@@ -34,6 +34,8 @@ async function yenile(adres, eski, sayfa) {
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || !u.href.startsWith(KOK)) return;
+  // Herkese açık katalog ayrı bir sayfadır, uygulamanın önbelleğine girmez
+  if (/\/katalog(\.html)?$/.test(u.pathname)) return;
   e.respondWith((async () => {
     const sayfa = e.request.mode === 'navigate', adres = sayfa ? KOK : e.request.url;
     const eski = await (await caches.open(AD)).match(adres);
